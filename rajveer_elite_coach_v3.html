@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAJVEER / ELITE OS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Unbounded:wght@300;400;600;700;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ─────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+
+/* ─── TOKENS ─────────────────────────────────────── */
+:root{
+  --black:#000000;
+  --white:#FFFFFF;
+  --gray-950:#0A0A0A;
+  --gray-900:#111111;
+  --gray-800:#1C1C1C;
+  --gray-700:#2A2A2A;
+  --gray-600:#3D3D3D;
+  --gray-500:#555555;
+  --gray-400:#777777;
+  --gray-300:#999999;
+  --gray-200:#BBBBBB;
+  --gray-100:#DDDDDD;
+  --gray-50:#F0F0F0;
+
+  /* Semantic */
+  --good:#22C55E;
+  --good-dim:rgba(34,197,94,0.12);
+  --good-border:rgba(34,197,94,0.3);
+  --bad:#EF4444;
+  --bad-dim:rgba(239,68,68,0.1);
+  --bad-border:rgba(239,68,68,0.28);
+  --mid:#EAB308;
+  --mid-dim:rgba(234,179,8,0.1);
+  --mid-border:rgba(234,179,8,0.28);
+  --pending:#555555;
+  --pending-dim:rgba(85,85,85,0.15);
+  --pending-border:rgba(85,85,85,0.3);
+
+  --ff-display:'Unbounded',sans-serif;
+  --ff-serif:'Instrument Serif',serif;
+  --ff-mono:'DM Mono',monospace;
+}
+
+/* ─── BASE ─────────────────────────────────────── */
+html,body{
+  width:100%;min-height:100%;
+  background:var(--black);color:var(--white);
+  font-family:var(--ff-mono);
+  overflow-x:hidden;
+}
+
+/* Grain texture */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:1;
+}
+
+/* ─── HEADER ─────────────────────────────────────── */
+.hdr{
+  height:52px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  border-bottom:1px solid var(--gray-800);
+  background:var(--black);
+  position:sticky;top:0;z-index:600;
+}
+.hdr-l{display:flex;align-items:center;gap:16px}
+.logo{
+  font-family:var(--ff-display);font-size:13px;font-weight:900;
+  letter-spacing:0.12em;color:var(--white);text-transform:uppercase;
+}
+.slash{color:var(--gray-600);margin:0 2px}
+.sublogo{font-family:var(--ff-mono);font-size:9px;color:var(--gray-500);letter-spacing:0.2em;text-transform:uppercase}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.live{display:flex;align-items:center;gap:5px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--good);animation:pulse-live 2s infinite}
+@keyframes pulse-live{0%,100%{opacity:1}50%{opacity:0.4}}
+.live-txt{font-size:9px;color:var(--good);letter-spacing:0.15em;text-transform:uppercase}
+.clk{font-family:var(--ff-mono);font-size:10px;color:var(--gray-500);letter-spacing:0.1em;font-weight:300}
+
+/* ─── NAV ─────────────────────────────────────── */
+.nav{
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid var(--gray-800);
+  background:var(--gray-950);
+  position:sticky;top:52px;z-index:599;
+}
+.nav::-webkit-scrollbar{display:none}
+.nbtn{
+  font-family:var(--ff-mono);font-size:9px;font-weight:500;
+  letter-spacing:0.18em;text-transform:uppercase;
+  padding:12px 20px;border:none;border-bottom:2px solid transparent;
+  background:none;color:var(--gray-500);cursor:pointer;white-space:nowrap;
+  transition:color .15s,border-color .15s;
+}
+.nbtn:hover{color:var(--gray-200)}
+.nbtn.on{color:var(--white);border-bottom-color:var(--white)}
+
+/* ─── PAGE ─────────────────────────────────────── */
+.page{max-width:900px;margin:0 auto;padding:28px 24px 80px}
+.tab{display:none;animation:fadein .18s ease}
+.tab.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── TYPE ─────────────────────────────────────── */
+.heading{
+  font-family:var(--ff-display);font-size:11px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--white);
+  margin-bottom:2px;
+}
+.subhead{
+  font-family:var(--ff-mono);font-size:8px;font-weight:300;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-500);
+  margin-bottom:22px;
+}
+.label{
+  font-family:var(--ff-mono);font-size:8px;font-weight:500;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--gray-500);
+  margin-bottom:10px;
+}
+.body-txt{font-family:var(--ff-mono);font-size:12px;font-weight:300;color:var(--gray-300);line-height:1.75}
+.serif-txt{font-family:var(--ff-serif);font-size:14px;color:var(--gray-200);line-height:1.7;font-style:italic}
+
+/* ─── DIVIDER ─────────────────────────────────── */
+.hr{border:none;border-top:1px solid var(--gray-800);margin:20px 0}
+
+/* ─── GRID ─────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+
+/* ─── CARD ─────────────────────────────────────── */
+.card{
+  background:var(--gray-950);border:1px solid var(--gray-800);
+  padding:18px 20px;
+}
+.card--good{border-left:3px solid var(--good)}
+.card--bad{border-left:3px solid var(--bad)}
+.card--mid{border-left:3px solid var(--mid)}
+.card--pending{border-left:3px solid var(--pending)}
+.card--white{border-color:var(--gray-700)}
+
+/* ─── METRIC BLOCK ─────────────────────────────── */
+.metric{padding:20px;background:var(--gray-950);border:1px solid var(--gray-800);text-align:center}
+.metric-n{
+  font-family:var(--ff-display);font-size:40px;font-weight:900;
+  color:var(--white);letter-spacing:-0.02em;line-height:1;
+}
+.metric-u{font-family:var(--ff-mono);font-size:12px;color:var(--gray-400);margin-left:1px}
+.metric-l{font-family:var(--ff-mono);font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-600);margin-top:6px}
+
+/* ─── BADGE ─────────────────────────────────────── */
+.badge{
+  display:inline-block;font-family:var(--ff-mono);font-size:8px;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:3px 8px;border:1px solid;margin:2px;
+}
+.badge-good{color:var(--good);border-color:var(--good-border);background:var(--good-dim)}
+.badge-bad{color:var(--bad);border-color:var(--bad-border);background:var(--bad-dim)}
+.badge-mid{color:var(--mid);border-color:var(--mid-border);background:var(--mid-dim)}
+.badge-pending{color:var(--gray-400);border-color:var(--pending-border);background:var(--pending-dim)}
+.badge-white{color:var(--white);border-color:var(--gray-600);background:transparent}
+
+/* ─── ALERT STRIP ─────────────────────────────── */
+.alert{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;font-size:11px;font-weight:300;line-height:1.65;
+  margin-bottom:10px;border:1px solid;
+}
+.alert-icon{font-size:13px;flex-shrink:0;margin-top:1px}
+.alert-good{color:var(--good);border-color:var(--good-border);background:var(--good-dim)}
+.alert-bad{color:var(--bad);border-color:var(--bad-border);background:var(--bad-dim)}
+.alert-mid{color:var(--mid);border-color:var(--mid-border);background:var(--mid-dim)}
+.alert-pending{color:var(--gray-400);border-color:var(--pending-border);background:var(--pending-dim)}
+
+/* ─── RULE LIST ─────────────────────────────────── */
+.rule-list{list-style:none}
+.rule-item{
+  display:flex;gap:14px;padding:10px 0;
+  border-bottom:1px solid var(--gray-900);align-items:flex-start;
+}
+.rule-item:last-child{border:none}
+.rule-num{
+  font-family:var(--ff-mono);font-size:9px;color:var(--gray-600);
+  min-width:20px;padding-top:2px;letter-spacing:0.1em;flex-shrink:0;
+}
+.rule-body{font-size:12px;color:var(--white);line-height:1.5;font-weight:300}
+.rule-note{font-family:var(--ff-mono);font-size:10px;color:var(--gray-500);margin-top:2px;font-weight:300}
+
+/* ─── EXERCISE TABLE ─────────────────────────────── */
+.ex-table{width:100%}
+.ex-head,.ex-row-t{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;padding:8px 0}
+.ex-head{border-bottom:1px solid var(--gray-800);font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-600)}
+.ex-row-t{border-bottom:1px solid var(--gray-900);font-size:11px;font-weight:300}
+.ex-row-t:last-child{border:none}
+.ex-name{color:var(--white);font-weight:400}
+.ex-sets{color:var(--good);font-family:var(--ff-mono);font-size:10px}
+.ex-tempo{color:var(--gray-500);font-size:9px}
+.ex-note{color:var(--gray-600);font-size:9px}
+
+/* ─── WEEK STRIP ─────────────────────────────────── */
+.wk-wrap{margin-bottom:20px;border:1px solid var(--gray-800)}
+.wk-day{text-align:center;border-right:1px solid var(--gray-800);padding:10px 4px}
+.wk-day:last-child{border-right:none}
+.wk-label{font-family:var(--ff-mono);font-size:7px;letter-spacing:0.15em;color:var(--gray-600);margin-bottom:6px;text-transform:uppercase}
+.wk-badge{font-family:var(--ff-mono);font-size:8px;padding:5px 2px;letter-spacing:0.1em;line-height:1.4;font-weight:500}
+.wk-push{color:var(--bad)}
+.wk-pull{color:#60A5FA}
+.wk-legs{color:var(--good)}
+.wk-rest{color:var(--gray-600)}
+
+/* ─── TIMELINE ─────────────────────────────────── */
+.tl-item{display:flex;gap:16px;margin-bottom:0;position:relative}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:60px;flex-shrink:0}
+.tl-phase{font-family:var(--ff-mono);font-size:8px;color:var(--gray-600);letter-spacing:0.1em;text-align:right;padding-top:2px;line-height:1.4;width:100%}
+.tl-spine{display:flex;flex-direction:column;align-items:center;width:16px;flex-shrink:0}
+.tl-dot{width:8px;height:8px;border:2px solid var(--white);background:var(--black);flex-shrink:0;margin-top:3px}
+.tl-dot-done{background:var(--white)}
+.tl-line{width:1px;background:var(--gray-800);flex:1;min-height:20px;margin:4px 0}
+.tl-content{padding-bottom:20px;flex:1}
+.tl-title{font-family:var(--ff-display);font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--white);text-transform:uppercase;margin-bottom:4px}
+.tl-body{font-size:11px;font-weight:300;color:var(--gray-400);line-height:1.65}
+
+/* ─── ROUTINE TIMELINE ─────────────────────────── */
+.rt-item{display:flex;gap:12px;margin-bottom:0}
+.rt-time{font-family:var(--ff-mono);font-size:9px;color:var(--gray-600);min-width:44px;padding-top:3px;letter-spacing:0.05em;flex-shrink:0;text-align:right}
+.rt-spine{display:flex;flex-direction:column;align-items:center;width:12px;flex-shrink:0}
+.rt-dot{width:5px;height:5px;background:var(--white);flex-shrink:0;margin-top:5px}
+.rt-line{width:1px;background:var(--gray-800);flex:1;min-height:12px;margin:3px 0}
+.rt-body{padding-bottom:14px;flex:1}
+.rt-task{font-size:12px;color:var(--white);font-weight:400;line-height:1.35}
+.rt-sub{font-family:var(--ff-mono);font-size:10px;color:var(--gray-600);margin-top:2px;font-weight:300}
+
+/* ─── PROGRESS BAR ─────────────────────────────── */
+.pb-wrap{margin-bottom:10px}
+.pb-row{display:flex;justify-content:space-between;font-size:10px;color:var(--gray-500);margin-bottom:5px;letter-spacing:0.05em}
+.pb-val{color:var(--white);font-weight:400}
+.pb-track{height:2px;background:var(--gray-800)}
+.pb-fill{height:100%;transition:width 1s ease}
+
+/* ─── REMINDER ─────────────────────────────────── */
+.rem-item{
+  display:flex;align-items:center;gap:14px;padding:12px 16px;
+  border:1px solid var(--gray-800);margin-bottom:1px;
+  transition:all .2s;cursor:default;
+}
+.rem-item.active-now{
+  border-color:var(--white);background:var(--gray-900);
+}
+.rem-icon{font-size:14px;flex-shrink:0}
+.rem-txt{font-size:11px;font-weight:300;color:var(--gray-300);flex:1;line-height:1.5}
+.rem-txt strong{color:var(--white);font-weight:500}
+.rem-time{font-family:var(--ff-mono);font-size:9px;color:var(--gray-600);white-space:nowrap}
+.rem-item.active-now .rem-time{color:var(--good)}
+.rem-item.active-now .rem-txt{color:var(--white)}
+
+/* ─── STREAK GRID ─────────────────────────────── */
+.streak-wrap{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.str-cell{
+  width:28px;height:28px;font-family:var(--ff-mono);
+  font-size:8px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--gray-800);color:var(--gray-700);
+}
+.str-done{background:var(--good-dim);border-color:var(--good-border);color:var(--good)}
+.str-miss{background:var(--bad-dim);border-color:var(--bad-border);color:var(--bad)}
+.str-today{background:var(--white);border-color:var(--white);color:var(--black);font-weight:700}
+.str-future{background:transparent;border-color:var(--gray-800);color:var(--gray-800)}
+
+/* ─── HABIT TRACKER ─────────────────────────────── */
+.hab-item{
+  display:flex;align-items:center;gap:12px;padding:11px 0;
+  border-bottom:1px solid var(--gray-900);cursor:pointer;
+  transition:opacity .12s;
+}
+.hab-item:hover{opacity:.75}
+.hab-item:last-child{border:none}
+.hab-cb{
+  width:18px;height:18px;border:1.5px solid var(--gray-700);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.hab-cb.done{background:var(--good);border-color:var(--good)}
+.hab-cb.done::after{
+  content:'';width:4px;height:7px;
+  border:2px solid var(--black);border-top:none;border-left:none;
+  transform:rotate(45deg) translateY(-1px);
+}
+.hab-label{font-size:12px;color:var(--white);flex:1;font-weight:300}
+.hab-cat{
+  font-family:var(--ff-mono);font-size:8px;letter-spacing:0.12em;
+  text-transform:uppercase;padding:2px 7px;border:1px solid;
+}
+
+/* ─── SCORE BAR ─────────────────────────────────── */
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.score-lbl{font-size:11px;color:var(--gray-400);min-width:130px;font-weight:300}
+.score-track{flex:1;height:2px;background:var(--gray-800)}
+.score-fill{height:100%;transition:width 1s ease}
+.score-val{font-family:var(--ff-mono);font-size:9px;color:var(--gray-600);min-width:24px;text-align:right}
+
+/* ─── TIMER ─────────────────────────────────────── */
+.timer-box{
+  padding:40px 24px 32px;text-align:center;
+  border:1px solid var(--gray-800);margin-bottom:16px;
+  background:var(--gray-950);
+}
+.timer-num{
+  font-family:var(--ff-display);font-size:96px;font-weight:900;
+  letter-spacing:-0.03em;line-height:1;color:var(--white);
+}
+.timer-mode{
+  font-family:var(--ff-mono);font-size:9px;letter-spacing:0.3em;
+  color:var(--gray-600);text-transform:uppercase;margin-top:8px;margin-bottom:24px;
+}
+.timer-btns{display:flex;gap:1px;justify-content:center;flex-wrap:wrap;margin-bottom:1px}
+.t-btn{
+  font-family:var(--ff-mono);font-size:9px;letter-spacing:0.15em;
+  padding:9px 18px;border:1px solid var(--gray-800);
+  background:transparent;color:var(--gray-500);cursor:pointer;
+  text-transform:uppercase;transition:all .15s;
+}
+.t-btn:hover,.t-btn.sel{
+  background:var(--white);color:var(--black);border-color:var(--white);
+}
+
+/* ─── COACH CHECK-IN ─────────────────────────────── */
+.coach-wrap{
+  border:1px solid var(--gray-700);padding:24px;margin-bottom:16px;
+}
+.coach-title{
+  font-family:var(--ff-display);font-size:14px;font-weight:900;
+  letter-spacing:0.15em;text-transform:uppercase;color:var(--white);
+  border-bottom:1px solid var(--gray-800);padding-bottom:16px;margin-bottom:20px;
+}
+.ci-q{margin-bottom:14px}
+.ci-qlbl{
+  font-family:var(--ff-mono);font-size:10px;color:var(--gray-400);
+  margin-bottom:8px;line-height:1.5;font-weight:300;
+  display:flex;align-items:baseline;gap:8px;
+}
+.ci-qnum{color:var(--gray-700);font-size:9px;letter-spacing:0.1em}
+.ci-opts{display:flex;gap:1px;flex-wrap:wrap}
+.ci-opt{
+  font-family:var(--ff-mono);font-size:9px;letter-spacing:0.1em;
+  padding:8px 14px;border:1px solid var(--gray-800);
+  background:transparent;color:var(--gray-500);cursor:pointer;
+  text-transform:uppercase;transition:all .12s;
+}
+.ci-opt:hover{border-color:var(--gray-500);color:var(--gray-300)}
+.ci-opt.yes-s{background:var(--good-dim);border-color:var(--good-border);color:var(--good)}
+.ci-opt.no-s{background:var(--bad-dim);border-color:var(--bad-border);color:var(--bad)}
+.ci-opt.mid-s{background:var(--mid-dim);border-color:var(--mid-border);color:var(--mid)}
+.ci-submit{
+  width:100%;margin-top:20px;padding:14px;
+  font-family:var(--ff-display);font-size:11px;font-weight:700;
+  letter-spacing:0.25em;text-transform:uppercase;
+  background:var(--white);color:var(--black);border:none;cursor:pointer;
+  transition:opacity .15s;
+}
+.ci-submit:hover{opacity:.85}
+.coach-resp{
+  border:1px solid var(--gray-700);padding:24px;display:none;
+}
+.cr-label{
+  font-family:var(--ff-mono);font-size:8px;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--gray-600);margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--gray-800);
+}
+.cr-text{font-family:var(--ff-serif);font-size:15px;color:var(--white);line-height:1.8;font-style:italic}
+.cr-action{
+  margin-top:20px;padding:16px;border:1px solid var(--gray-700);
+  background:var(--gray-950);
+}
+.cr-action-lbl{
+  font-family:var(--ff-mono);font-size:8px;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--good);margin-bottom:8px;
+}
+.cr-action-txt{font-size:12px;color:var(--white);line-height:1.7;font-weight:300}
+
+/* ─── DASH HERO ─────────────────────────────────── */
+.hero{
+  padding:40px 32px;border:1px solid var(--gray-800);margin-bottom:1px;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'ELITE';
+  position:absolute;right:-20px;bottom:-30px;
+  font-family:var(--ff-display);font-size:140px;font-weight:900;
+  color:rgba(255,255,255,0.03);line-height:1;pointer-events:none;
+  letter-spacing:-0.02em;
+}
+.hero-eyebrow{
+  font-family:var(--ff-mono);font-size:8px;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--gray-600);margin-bottom:12px;
+}
+.hero-title{
+  font-family:var(--ff-display);font-size:52px;font-weight:900;
+  letter-spacing:-0.02em;line-height:0.95;color:var(--white);
+  text-transform:uppercase;margin-bottom:18px;
+}
+.hero-desc{
+  font-family:var(--ff-mono);font-size:11px;font-weight:300;
+  color:var(--gray-400);max-width:480px;line-height:1.7;margin-bottom:18px;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gray-700)}
+
+/* ─── GRAPH ─────────────────────────────────────── */
+.graph-wrap{
+  background:var(--gray-950);border:1px solid var(--gray-800);
+  padding:20px 20px 14px;margin-bottom:1px;
+}
+.graph-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.graph-title-block{}
+.graph-title{font-family:var(--ff-display);font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--white);margin-bottom:2px}
+.graph-sub{font-family:var(--ff-mono);font-size:8px;color:var(--gray-600);letter-spacing:0.12em}
+.graph-legend{display:flex;gap:14px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:5px;font-family:var(--ff-mono);font-size:8px;color:var(--gray-500);letter-spacing:0.1em}
+.legend-dot{width:6px;height:6px;border-radius:50%}
+.graph-tabs{display:flex;gap:1px;margin-bottom:16px}
+.gtab{font-family:var(--ff-mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--gray-800);background:transparent;color:var(--gray-600);cursor:pointer;transition:all .12s}
+.gtab.on{background:var(--white);color:var(--black);border-color:var(--white)}
+.graph-canvas-wrap{position:relative;width:100%;height:180px}
+canvas#trajGraph{width:100%;height:100%;display:block}
+.graph-tooltip{
+  position:absolute;pointer-events:none;display:none;
+  background:var(--gray-900);border:1px solid var(--gray-700);
+  padding:8px 10px;font-family:var(--ff-mono);font-size:9px;
+  color:var(--white);letter-spacing:0.08em;white-space:nowrap;
+  transform:translate(-50%,-110%);
+}
+.graph-x-labels{display:flex;justify-content:space-between;margin-top:6px;padding:0 2px}
+.graph-x-lbl{font-family:var(--ff-mono);font-size:8px;color:var(--gray-700);letter-spacing:0.08em}
+
+/* ─── BIZ TAB EXTRAS ─────────────────────────────── */
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-bottom:1px}
+.path-card{background:var(--gray-950);border:1px solid var(--gray-800);padding:16px 18px}
+.path-card.best{border-color:var(--white)}
+.path-name{font-family:var(--ff-display);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);margin-bottom:6px}
+.path-income{font-family:var(--ff-mono);font-size:10px;color:var(--good);margin-bottom:8px;letter-spacing:0.1em}
+.path-diff{font-family:var(--ff-mono);font-size:8px;padding:2px 7px;border:1px solid;display:inline-block;margin-bottom:8px;letter-spacing:0.1em}
+.path-body{font-size:11px;font-weight:300;color:var(--gray-400);line-height:1.6}
+.skill-phase{margin-bottom:20px}
+.phase-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--gray-800)}
+.phase-num{font-family:var(--ff-display);font-size:28px;font-weight:900;color:var(--gray-800);line-height:1}
+.phase-name{font-family:var(--ff-display);font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--white)}
+.phase-age{font-family:var(--ff-mono);font-size:9px;color:var(--gray-600);margin-top:1px}
+.skill-row{display:grid;grid-template-columns:120px 1fr 80px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--gray-900);font-size:11px}
+.skill-row:last-child{border:none}
+.skill-name{color:var(--white);font-weight:400}
+.skill-bar-wrap{height:2px;background:var(--gray-800);border-radius:1px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:1px}
+.skill-why{font-family:var(--ff-mono);font-size:9px;color:var(--gray-600);text-align:right}
+.fin-table{width:100%;border-collapse:collapse}
+.fin-table th{font-family:var(--ff-mono);font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray-600);padding:8px 10px;border-bottom:1px solid var(--gray-800);text-align:left;font-weight:400}
+.fin-table td{font-size:11px;font-weight:300;color:var(--gray-300);padding:9px 10px;border-bottom:1px solid var(--gray-900);vertical-align:top}
+.fin-table tr:last-child td{border:none}
+.fin-table td:first-child{color:var(--white);font-weight:500}
+.fin-table td.good-txt{color:var(--good)}
+.fin-table td.bad-txt{color:var(--bad)}
+.fin-table td.mid-txt{color:var(--mid)}
+.yr-row{display:grid;grid-template-columns:60px 1fr;gap:0;border-bottom:1px solid var(--gray-900)}
+.yr-row:last-child{border:none}
+.yr-age{font-family:var(--ff-display);font-size:20px;font-weight:900;color:var(--gray-800);padding:12px 12px 12px 0;line-height:1;display:flex;align-items:flex-start;padding-top:14px}
+.yr-content{padding:12px 0;border-left:1px solid var(--gray-800);padding-left:16px}
+.yr-title{font-family:var(--ff-display);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);margin-bottom:6px}
+.yr-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.yr-body{font-size:11px;color:var(--gray-500);line-height:1.6;font-weight:300}
+.ai-proj-card{background:var(--gray-950);border:1px solid var(--gray-800);padding:14px 16px;margin-bottom:1px}
+.ai-proj-num{font-family:var(--ff-mono);font-size:8px;color:var(--gray-600);letter-spacing:0.15em;margin-bottom:4px}
+.ai-proj-name{font-family:var(--ff-display);font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.ai-proj-body{font-size:11px;color:var(--gray-400);font-weight:300;line-height:1.55}
+.hype-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.hype-card{padding:14px 16px;background:var(--gray-950);border:1px solid var(--gray-800)}
+.hype-lbl{font-family:var(--ff-mono);font-size:8px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+  <div class="hdr-l">
+    <div class="logo">Rajveer<span class="slash"> / </span>Elite OS</div>
+    <div class="sublogo">Build Phase I</div>
+  </div>
+  <div class="hdr-r">
+    <div class="live">
+      <div class="live-dot"></div>
+      <div class="live-txt">Active</div>
+    </div>
+    <div class="clk" id="clk">00:00:00</div>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <button class="nbtn on" onclick="go('dash')">Dashboard</button>
+  <button class="nbtn" onclick="go('fit')">Fitness</button>
+  <button class="nbtn" onclick="go('biz')">Business</button>
+  <button class="nbtn" onclick="go('acad')">Academics</button>
+  <button class="nbtn" onclick="go('rout')">Routine</button>
+  <button class="nbtn" onclick="go('hab')">Habits</button>
+  <button class="nbtn" onclick="go('tmr')">Timer</button>
+  <button class="nbtn" onclick="go('coach')">Coach</button>
+</nav>
+
+<main class="page">
+
+<!-- ═══════════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════════ -->
+<section id="tab-dash" class="tab on">
+
+  <div class="hero">
+    <div class="hero-eyebrow">Personal Operating System · v2.0</div>
+    <div class="hero-title">Build The<br>Best Version.</div>
+    <div class="hero-desc">18 y/o. 5'10". 52 kg → 65 kg lean. Ivy League track. AI SaaS founder. This system runs your life — not the other way around.</div>
+    <div>
+      <span class="badge badge-white">18 yrs</span>
+      <span class="badge badge-white">5'10"</span>
+      <span class="badge badge-bad">52→65 kg</span>
+      <span class="badge badge-pending">Ivy Track</span>
+      <span class="badge badge-good">AI Founder</span>
+    </div>
+  </div>
+
+  <div class="g4" style="margin-bottom:1px">
+    <div class="metric">
+      <div class="metric-n">+13<span class="metric-u">kg</span></div>
+      <div class="metric-l">Mass Target</div>
+    </div>
+    <div class="metric">
+      <div class="metric-n">95<span class="metric-u">%+</span></div>
+      <div class="metric-l">Academic Goal</div>
+    </div>
+    <div class="metric">
+      <div class="metric-n">8<span class="metric-u">wk</span></div>
+      <div class="metric-l">MVP Deadline</div>
+    </div>
+    <div class="metric">
+      <div class="metric-n">6<span class="metric-u">d</span></div>
+      <div class="metric-l">Gym / Week</div>
+    </div>
+  </div>
+
+  <!-- NON-NEGOTIABLES -->
+  <div style="margin-top:20px">
+    <div class="label">Today's Non-Negotiables</div>
+    <div class="card card--white">
+      <ul class="rule-list">
+        <li class="rule-item">
+          <span class="rule-num">01</span>
+          <div>
+            <div class="rule-body">Gym — complete today's PPL session, log every set</div>
+            <div class="rule-note">No skipping. Min viable: 20 min if time-crunched. Showing up = identity.</div>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">02</span>
+          <div>
+            <div class="rule-body">Study — 2 deep work blocks (50 min each), hardest subject first</div>
+            <div class="rule-note">Phone in another room. Active recall only — close book and write from memory.</div>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">03</span>
+          <div>
+            <div class="rule-body">Business — 45 min on ONE specific deliverable</div>
+            <div class="rule-note">Not "work on the project." A specific output: write a function, design a screen.</div>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">04</span>
+          <div>
+            <div class="rule-body">Hit 2800 kcal and 160g protein today</div>
+            <div class="rule-note">You are underweight. Eating IS your first training priority.</div>
+          </div>
+        </li>
+        <li class="rule-item">
+          <span class="rule-num">05</span>
+          <div>
+            <div class="rule-body">Asleep by 22:00. Wake at 05:30.</div>
+            <div class="rule-note">Growth hormone peaks in deep sleep. Protect it.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- REMINDERS -->
+  <div style="margin-top:20px">
+    <div class="label">Daily Reminders <span style="color:var(--gray-700);font-weight:300">— active window highlighted</span></div>
+    <div class="rem-item" id="r530">
+      <div class="rem-icon">⚡</div>
+      <div class="rem-txt"><strong>05:30</strong> — Hard wake. Alarm across the room. Feet on floor in 5 seconds. No snooze. Non-negotiable.</div>
+      <div class="rem-time">05:30</div>
+    </div>
+    <div class="rem-item" id="r700">
+      <div class="rem-icon">🥚</div>
+      <div class="rem-txt"><strong>07:00</strong> — Breakfast: 4 eggs + oats + 2 glasses milk. 600+ kcal. Start the anabolic process now.</div>
+      <div class="rem-time">07:00</div>
+    </div>
+    <div class="rem-item" id="r1600">
+      <div class="rem-icon">📖</div>
+      <div class="rem-txt"><strong>16:00</strong> — Study Block 1 begins. Hardest subject. Phone out of room. 50 min deep work, no exceptions.</div>
+      <div class="rem-time">16:00</div>
+    </div>
+    <div class="rem-item" id="r1800">
+      <div class="rem-icon">🏋</div>
+      <div class="rem-txt"><strong>18:00</strong> — GYM. Log every set and rep. Add weight when you hit the top of the rep range.</div>
+      <div class="rem-time">18:00</div>
+    </div>
+    <div class="rem-item" id="r2030">
+      <div class="rem-icon">💻</div>
+      <div class="rem-txt"><strong>20:30</strong> — Business block. One specific deliverable. Build. Ship. No passive learning.</div>
+      <div class="rem-time">20:30</div>
+    </div>
+    <div class="rem-item" id="r2145">
+      <div class="rem-icon">📝</div>
+      <div class="rem-txt"><strong>21:45</strong> — Plan tomorrow. Write 3 priorities on paper. Review what you built today.</div>
+      <div class="rem-time">21:45</div>
+    </div>
+    <div class="rem-item" id="r2200">
+      <div class="rem-icon">🌙</div>
+      <div class="rem-txt"><strong>22:00</strong> — Screens off. Sleep. This is when muscle is built. Protect it every night.</div>
+      <div class="rem-time">22:00</div>
+    </div>
+  </div>
+
+  <!-- STREAK -->
+  <div style="margin-top:20px">
+    <div class="label">30-Day Execution Streak</div>
+    <div class="card card--white">
+      <div class="streak-wrap" id="srw"></div>
+      <div style="margin-top:10px;font-size:9px;color:var(--gray-700);letter-spacing:0.1em">
+        <span style="color:var(--good)">■</span> DONE &nbsp;
+        <span style="color:var(--bad)">■</span> MISSED &nbsp;
+        <span style="color:var(--white)">■</span> TODAY &nbsp;
+        <span style="color:var(--gray-800)">■</span> UPCOMING
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAJECTORY GRAPH -->
+  <div style="margin-top:20px">
+    <div class="label">Life Trajectory Graph</div>
+    <div class="graph-wrap">
+      <div class="graph-header">
+        <div class="graph-title-block">
+          <div class="graph-title">Projected Elite Trajectory</div>
+          <div class="graph-sub">Age 18 → 26 · Compound Growth Across All Domains</div>
+        </div>
+        <div class="graph-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--good)"></div>Ideal</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--mid)"></div>Fallback</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--bad)"></div>Inconsistent</div>
+        </div>
+      </div>
+      <div class="graph-tabs">
+        <button class="gtab on" onclick="switchGraph('skill',this)">Skill Level</button>
+        <button class="gtab" onclick="switchGraph('income',this)">Income (₹L/yr)</button>
+        <button class="gtab" onclick="switchGraph('influence',this)">Influence</button>
+      </div>
+      <div class="graph-canvas-wrap">
+        <canvas id="trajGraph"></canvas>
+        <div class="graph-tooltip" id="gTooltip"></div>
+      </div>
+      <div class="graph-x-labels" id="gXLabels"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     BUSINESS MASTERPLAN (10-STEP)
+═══════════════════════════════════════════ -->
+<section id="tab-biz" class="tab">
+  <div class="heading">Business Masterplan</div>
+  <div class="subhead">10-Step Elite Operator Blueprint · Age 18 → 26 · AI + Finance Hybrid</div>
+
+  <div class="alert alert-mid">
+    <div class="alert-icon">◈</div>
+    <div>This is not a business plan. This is a life architecture. Every section below compounds into the next. Read it once. Execute it for years.</div>
+  </div>
+
+  <!-- NAV PILLS -->
+  <div style="display:flex;flex-wrap:wrap;gap:1px;margin-bottom:20px">
+    <button class="gtab on" onclick="showBiz('potential',this)">01 Potential</button>
+    <button class="gtab" onclick="showBiz('paths',this)">02 Career Paths</button>
+    <button class="gtab" onclick="showBiz('skills',this)">03 Skill Stack</button>
+    <button class="gtab" onclick="showBiz('ai',this)">04 AI Plan</button>
+    <button class="gtab" onclick="showBiz('resume',this)">05 Resume</button>
+    <button class="gtab" onclick="showBiz('mvp',this)">06 MVP</button>
+    <button class="gtab" onclick="showBiz('finance',this)">07 Finance</button>
+    <button class="gtab" onclick="showBiz('discipline',this)">08 Discipline</button>
+    <button class="gtab" onclick="showBiz('timeline',this)">09 Timeline</button>
+    <button class="gtab" onclick="showBiz('daily',this)">10 Daily OS</button>
+  </div>
+
+  <!-- ── 01 POTENTIAL ── -->
+  <div id="biz-potential" class="biz-section">
+    <div class="label">Step 01 — Deep Potential Analysis</div>
+    <div class="g2" style="gap:1px;margin-bottom:1px">
+      <div class="card card--good">
+        <div class="label" style="color:var(--good)">Strengths</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">+</span><div><div class="rule-body">Systems thinker at 18</div><div class="rule-note">You don't just want results — you want the machine that produces them. This is the rarest trait among your peers.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">+</span><div><div class="rule-body">Multi-domain ambition with coherence</div><div class="rule-note">AI + finance + fitness + academics — you see these as one integrated identity, not separate goals.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">+</span><div><div class="rule-body">Builder mentality — you ship, not just study</div><div class="rule-note">Already building AI projects at 18. Most people your age are consuming. You're creating.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">+</span><div><div class="rule-body">High leverage thinking</div><div class="rule-note">You naturally gravitate toward things that scale — AI, startups, systems. This is the mindset of a future operator.</div></div></li>
+        </ul>
+      </div>
+      <div class="card card--bad">
+        <div class="label" style="color:var(--bad)">Weaknesses — Unfiltered</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Burst-and-crash execution cycle</div><div class="rule-note">High effort for 7 days, then friction appears and you quietly drift. This single pattern will cost you more than any skill gap.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Speed addiction kills depth</div><div class="rule-note">You want fast mastery. But finance, AI engineering, and startup success reward depth over speed. You need to tolerate slow compounding.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Over-optimization before execution</div><div class="rule-note">Designing the perfect system before running it. The plan is not the work. Ship, then refine.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Focus fragmentation risk</div><div class="rule-note">5 parallel goals = 5 half-built things. Elite operators pick a primary direction and go deep for 12–18 months before expanding.</div></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card--mid">
+      <div class="label" style="color:var(--mid)">Biggest Risks to Your Trajectory</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">R1</span><div><div class="rule-body">Never finishing anything</div><div class="rule-note">A graveyard of half-built projects and abandoned systems is the #1 killer of ambitious 18-year-olds. One shipped product beats ten concepts.</div></div></li>
+        <li class="rule-item"><span class="rule-num">R2</span><div><div class="rule-body">Mistaking learning for progress</div><div class="rule-note">Reading about Python, finance, and AI is not building. Watching founders on YouTube is not founding. Output is the only metric.</div></div></li>
+        <li class="rule-item"><span class="rule-num">R3</span><div><div class="rule-body">Choosing wrong university path</div><div class="rule-note">A tier-2 degree in a prestige-driven field (IB, consulting) can close doors that no amount of talent reopens. The brand matters. Target ruthlessly.</div></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="label">Realistic Ceiling — What You Could Become</div>
+      <div class="body-txt">If you execute consistently: by 24 you are a technical founder with a live SaaS product, 2–3 years of real AI engineering, a top-tier university degree, and enough finance literacy to raise money or enter a hedge fund. This is not fantasy — it is the outcome of 6 years of compounding at the level your ambition requires. The question is never capability. It is always consistency.</div>
+    </div>
+  </div>
+
+  <!-- ── 02 CAREER PATHS ── -->
+  <div id="biz-paths" class="biz-section" style="display:none">
+    <div class="label">Step 02 — Elite Career Path Analysis</div>
+    <div class="path-grid">
+      <div class="path-card best">
+        <div class="badge badge-good" style="margin-bottom:8px">Best Fit For You</div>
+        <div class="path-name">AI Founder + Technical Operator</div>
+        <div class="path-income">₹1Cr–10Cr/yr at scale · Equity upside unlimited</div>
+        <span class="path-diff" style="color:var(--mid);border-color:var(--mid-border)">Difficulty: Very High</span>
+        <div class="path-body">Build AI-powered SaaS. Combine technical depth (Python, LLMs, APIs) with product sense and distribution. Your resume/interview platform is the proof-of-concept. The real play is becoming a repeat founder with a reputation. Ivy degree accelerates trust and network. Timeline: 4–6 years to meaningful income.</div>
+      </div>
+      <div class="path-card">
+        <div class="path-name">High Finance (IB → PE)</div>
+        <div class="path-income">₹80L–2Cr/yr (IB) · ₹2Cr–10Cr+ (PE)</div>
+        <span class="path-diff" style="color:var(--bad);border-color:var(--bad-border)">Difficulty: Extreme</span>
+        <div class="path-body">Requires top-tier university (IIM/IIT/Ivy), elite grades, internship pipeline, technical finance skills (Excel, modeling, valuation). Prestige-gated — your university brand is ~60% of the outcome. Lifestyle: brutal hours until VP level. Long-term upside via carry in PE is generational.</div>
+      </div>
+      <div class="path-card">
+        <div class="path-name">Quant Finance / Algo Trading</div>
+        <div class="path-income">₹1Cr–5Cr+/yr at senior level</div>
+        <span class="path-diff" style="color:var(--bad);border-color:var(--bad-border)">Difficulty: Extreme</span>
+        <div class="path-body">Requires elite math (statistics, probability, stochastic calculus), Python/C++, ML. Pure meritocracy — pedigree matters less, ability matters everything. Best entry: IIT/IISc → internship at prop trading firm. Your AI background gives you a head start if you add the math.</div>
+      </div>
+      <div class="path-card">
+        <div class="path-name">AI Product / Strategy</div>
+        <div class="path-income">₹40L–1.5Cr/yr at top firms</div>
+        <span class="path-diff" style="color:var(--good);border-color:var(--good-border)">Difficulty: High</span>
+        <div class="path-body">PM/Strategy roles at AI companies (Google DeepMind, OpenAI, Indian AI startups). Combines business sense with AI literacy — you don't need to be the best engineer, but you need to understand AI deeply. Strong entry point for your hybrid profile. Lower ceiling than founder path but more stable.</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1px">
+      <div class="label">Recommended Hybrid — The Strongest Combination</div>
+      <div class="body-txt" style="margin-bottom:12px">
+        <strong style="color:var(--white)">Technical AI Founder with Finance Literacy.</strong> This is the rarest and highest-leverage profile possible. You build AI products (technical credibility), understand capital markets and valuation (fundraising power), and have an elite university brand (network access). The three together compound into a profile that can raise money, hire engineers, and talk to investors in the same meeting.
+      </div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">Primary: Build AI SaaS products (revenue, users, technical depth)</div></div></li>
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">Secondary: Finance literacy (modeling, valuation, cap tables, VC dynamics)</div></div></li>
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">University: Top-tier CS + Economics or pure CS. Ivy/IIT/IIM pathway.</div></div></li>
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">Optionality: If startup fails, you can enter IB/PE/VC with your technical background</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 03 SKILL STACK ── -->
+  <div id="biz-skills" class="biz-section" style="display:none">
+    <div class="label">Step 03 — Complete Skill Stack Roadmap</div>
+    <div class="skill-phase">
+      <div class="phase-hdr">
+        <div class="phase-num">01</div>
+        <div><div class="phase-name">Beginner Foundation</div><div class="phase-age">Age 18 · Now → 6 months</div></div>
+      </div>
+      <div class="skill-row"><div class="skill-name">Python</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:90%;background:var(--good)"></div></div><div class="skill-why">Core tool</div></div>
+      <div class="skill-row"><div class="skill-name">OpenAI API</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:85%;background:var(--good)"></div></div><div class="skill-why">Build now</div></div>
+      <div class="skill-row"><div class="skill-name">Streamlit / Flask</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:80%;background:var(--good)"></div></div><div class="skill-why">Ship fast</div></div>
+      <div class="skill-row"><div class="skill-name">Git + GitHub</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:75%;background:var(--good)"></div></div><div class="skill-why">Portfolio</div></div>
+      <div class="skill-row"><div class="skill-name">Excel / Sheets</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:65%;background:var(--mid)"></div></div><div class="skill-why">Finance base</div></div>
+      <div class="skill-row"><div class="skill-name">Writing / Copywriting</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:60%;background:var(--mid)"></div></div><div class="skill-why">Distribution</div></div>
+    </div>
+    <div class="skill-phase">
+      <div class="phase-hdr">
+        <div class="phase-num">02</div>
+        <div><div class="phase-name">Intermediate Build</div><div class="phase-age">Age 19–20 · University Year 1–2</div></div>
+      </div>
+      <div class="skill-row"><div class="skill-name">ML Fundamentals</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:80%;background:var(--good)"></div></div><div class="skill-why">AI depth</div></div>
+      <div class="skill-row"><div class="skill-name">LLM Engineering</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:75%;background:var(--good)"></div></div><div class="skill-why">Core product</div></div>
+      <div class="skill-row"><div class="skill-name">Financial Modeling</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:70%;background:var(--mid)"></div></div><div class="skill-why">IB optionality</div></div>
+      <div class="skill-row"><div class="skill-name">Product Design (Figma)</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:60%;background:var(--mid)"></div></div><div class="skill-why">Ship alone</div></div>
+      <div class="skill-row"><div class="skill-name">React / Next.js</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:65%;background:var(--mid)"></div></div><div class="skill-why">Real products</div></div>
+      <div class="skill-row"><div class="skill-name">Networking (cold outreach)</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:55%;background:var(--mid)"></div></div><div class="skill-why">Leverage</div></div>
+    </div>
+    <div class="skill-phase">
+      <div class="phase-hdr">
+        <div class="phase-num">03</div>
+        <div><div class="phase-name">Advanced Operator</div><div class="phase-age">Age 21–22 · University Year 3–4</div></div>
+      </div>
+      <div class="skill-row"><div class="skill-name">AI Agents / Autonomous Systems</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:85%;background:var(--good)"></div></div><div class="skill-why">Frontier</div></div>
+      <div class="skill-row"><div class="skill-name">Fundraising / Cap Tables</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:70%;background:var(--mid)"></div></div><div class="skill-why">Raise capital</div></div>
+      <div class="skill-row"><div class="skill-name">Team building / Hiring</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:60%;background:var(--mid)"></div></div><div class="skill-why">Scale</div></div>
+      <div class="skill-row"><div class="skill-name">Quant Methods / Statistics</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:65%;background:var(--mid)"></div></div><div class="skill-why">Quant optionality</div></div>
+      <div class="skill-row"><div class="skill-name">Public Speaking / Pitching</div><div class="skill-bar-wrap"><div class="skill-bar-fill" style="width:70%;background:var(--good)"></div></div><div class="skill-why">Credibility</div></div>
+    </div>
+  </div>
+
+  <!-- ── 04 AI PLAN ── -->
+  <div id="biz-ai" class="biz-section" style="display:none">
+    <div class="label">Step 04 — AI Specialization Plan</div>
+
+    <div class="hype-grid" style="margin-bottom:1px">
+      <div class="hype-card card--good">
+        <div class="hype-lbl" style="color:var(--good)">Actually Valuable (Build This)</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div class="rule-body">LLM API integration (OpenAI, Anthropic, Gemini)</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div class="rule-body">RAG systems (retrieval-augmented generation)</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div class="rule-body">AI agents with tool use (function calling)</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div class="rule-body">Prompt engineering + evaluation systems</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div class="rule-body">AI product UX (when to show AI, when not to)</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div class="rule-body">Fine-tuning for specific domains</div></li>
+        </ul>
+      </div>
+      <div class="hype-card card--bad">
+        <div class="hype-lbl" style="color:var(--bad)">Hype / Skip For Now</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div class="rule-body">Training models from scratch (leave to research labs)</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div class="rule-body">Most blockchain + AI combinations</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div class="rule-body">AI hardware (GPU infrastructure) — capital intensive</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div class="rule-body">Chasing every new model release — stick to building</div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div class="rule-body">AI art / image generation tools — saturated market</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="label" style="margin-top:14px">Project Ladder — Build In This Order</div>
+    <div class="ai-proj-card">
+      <div class="ai-proj-num">PROJECT 01 · NOW</div>
+      <div class="ai-proj-name">AI Resume + Interview Platform (Your Current Build)</div>
+      <div class="ai-proj-body">JD → AI resume bullets + ATS score + 20 interview Q&As. Streamlit → Razorpay paywall → 10 paying users. This is your proof you can build and ship. Stack: Python, OpenAI API, Streamlit, Razorpay.</div>
+    </div>
+    <div class="ai-proj-card">
+      <div class="ai-proj-num">PROJECT 02 · MONTH 3–5</div>
+      <div class="ai-proj-name">AI Document Intelligence Tool</div>
+      <div class="ai-proj-body">Upload any PDF (contract, research paper, annual report) → chat with it → extract structured insights. RAG architecture. Broader B2B market than resume tools. Stack: LangChain, Pinecone/Chroma, OpenAI, FastAPI.</div>
+    </div>
+    <div class="ai-proj-card">
+      <div class="ai-proj-num">PROJECT 03 · MONTH 6–9</div>
+      <div class="ai-proj-name">AI Finance Research Agent</div>
+      <div class="ai-proj-body">An agent that scrapes earnings calls, news, and SEC filings → generates structured analyst-style research reports. This sits at the intersection of your AI + finance interests. High B2B value. Stack: Agents, web scraping, LLMs, structured output.</div>
+    </div>
+    <div class="ai-proj-card">
+      <div class="ai-proj-num">PROJECT 04 · YEAR 2</div>
+      <div class="ai-proj-name">AI SaaS Platform (Vertical-Specific)</div>
+      <div class="ai-proj-body">Pick one vertical (legal, HR, finance, education) → build a full AI workflow automation tool. Recurring B2B revenue. This is where startup valuation starts. Stack: Full-stack (Next.js + FastAPI), LLMs, multi-agent workflows, Stripe.</div>
+    </div>
+
+    <div class="card card--pending" style="margin-top:1px">
+      <div class="label">GitHub Strategy — What Actually Matters</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">G1</span><div><div class="rule-body">4 high-quality repos with real README, live demo, and documented code</div><div class="rule-note">Beats 40 toy projects with no context. Recruiters and investors look at depth, not quantity.</div></div></li>
+        <li class="rule-item"><span class="rule-num">G2</span><div><div class="rule-body">Contribute to one open-source AI project (LangChain, HuggingFace, etc.)</div><div class="rule-note">Public contribution history signals you can work in teams and understand real codebases.</div></div></li>
+        <li class="rule-item"><span class="rule-num">G3</span><div><div class="rule-body">Pin your best project at the top — it's your first impression</div></div></li>
+        <li class="rule-item"><span class="rule-num">G4</span><div><div class="rule-body">Daily green squares from actual work, not fake commits</div><div class="rule-note">Consistency over 12 months signals professionalism more than any project alone.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 05 RESUME ── -->
+  <div id="biz-resume" class="biz-section" style="display:none">
+    <div class="label">Step 05 — Resume + Portfolio Masterplan</div>
+    <div class="g2" style="gap:1px;margin-bottom:1px">
+      <div class="card card--good">
+        <div class="label" style="color:var(--good)">What Actually Impresses (Real Leverage)</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div><div class="rule-body">Live product with real users and revenue</div><div class="rule-note">₹10k MRR at 19 is worth more than 10 certificates. No debate.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div><div class="rule-body">Internship at a known startup or fund before age 20</div><div class="rule-note">Cold email 50 founders/analysts. One yes changes your trajectory.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div><div class="rule-body">Hackathon wins (national level)</div><div class="rule-note">Smart India Hackathon, HackMIT (if applying abroad), Kaggle competitions. Proof of execution under pressure.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div><div class="rule-body">Published writing / LinkedIn thought leadership</div><div class="rule-note">10 deep AI posts = inbound opportunities. Most 18-year-olds don't do this. That's your edge.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div><div class="rule-body">Research paper co-authorship (even minor contribution)</div><div class="rule-note">Email 5 professors per month. One collaboration on an AI paper is a top-tier application asset.</div></div></li>
+        </ul>
+      </div>
+      <div class="card card--bad">
+        <div class="label" style="color:var(--bad)">Useless Resume Fluff — Stop Wasting Time</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Online certificates (Coursera, Udemy badges)</div><div class="rule-note">Everyone has these. They signal you started, not that you can build. Skip.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">10 surface-level club memberships</div><div class="rule-note">Depth in one thing beats breadth in everything. Pick one leadership role and own it.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Tutorial projects (clones, todo apps, weather APIs)</div><div class="rule-note">Only show work that solves a real problem for real people. Nothing else.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Generic volunteering with no relevance</div><div class="rule-note">Only include if it shows leadership, scale, or direct domain relevance.</div></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Networking Strategy — The Actual Playbook</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">N1</span><div><div class="rule-body">Cold email 5 founders or analysts per week — for 52 weeks straight</div><div class="rule-note">1–2% reply rate = 5–10 relationships per year. That's enough to change your life.</div></div></li>
+        <li class="rule-item"><span class="rule-num">N2</span><div><div class="rule-body">Lead with your work, not your ask</div><div class="rule-note">"I built X that does Y, here's the link. I'd love feedback" converts 5x better than "can I pick your brain?"</div></div></li>
+        <li class="rule-item"><span class="rule-num">N3</span><div><div class="rule-body">Build in public on LinkedIn and X</div><div class="rule-note">Document your build process weekly. Inbound > outbound at scale. Investors and recruiters find you.</div></div></li>
+        <li class="rule-item"><span class="rule-num">N4</span><div><div class="rule-body">Attend 2 startup / AI events per year in-person</div><div class="rule-note">In-person conversations move 10x faster than DMs. One conference can create 3–4 genuine relationships.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 06 MVP ── -->
+  <div id="biz-mvp" class="biz-section" style="display:none">
+    <div class="label">Step 06 — Business Masterplan (Current → Scale)</div>
+
+    <div class="g3" style="margin-bottom:1px">
+      <div class="metric"><div class="metric-n">8<span class="metric-u">wk</span></div><div class="metric-l">MVP Deadline</div></div>
+      <div class="metric"><div class="metric-n">10<span class="metric-u">usr</span></div><div class="metric-l">First Users</div></div>
+      <div class="metric"><div class="metric-n">₹299<span class="metric-u">/mo</span></div><div class="metric-l">Price V1</div></div>
+    </div>
+
+    <div class="card" style="margin-top:1px">
+      <div class="label">8-Week MVP Execution</div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-phase">Wk 1–2</div></div><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Foundation</div><div class="tl-body">Python + OpenAI API. CLI script: JD input → AI resume bullets output. Your proof of concept. Ship it to yourself by day 14.</div></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-phase">Wk 3–4</div></div><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Web Interface</div><div class="tl-body">Streamlit wrapper. JD + resume paste → AI bullets + ATS score. Share with 5 real users for unfiltered feedback. No paywall yet.</div></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-phase">Wk 5–6</div></div><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Interview Module</div><div class="tl-body">Feature 2: job role + company → 20 interview Q&As tailored to resume. Product doubles in value. Now you have a complete job-seeker workflow.</div></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-phase">Wk 7–8</div></div><div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Monetize + Acquire</div><div class="tl-body">Razorpay paywall. Post on r/jobs, r/india, LinkedIn, Discord job servers. Target 10 paying users. ₹299/mo = first ₹3k MRR. This moment is psychologically transformative.</div></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-phase">Mo 3+</div></div><div class="tl-spine"><div class="tl-dot"></div></div><div class="tl-content"><div class="tl-title">Scale to Product</div><div class="tl-body">Landing page (HTML/CSS). Product Hunt launch. LinkedIn build-in-public content. Add: cover letter gen, LinkedIn optimizer, mock interview voice mode. Target ₹50k MRR by month 6.</div></div></div>
+    </div>
+
+    <div class="card card--pending" style="margin-top:1px">
+      <div class="label">Founder Thinking — How to Identify Your Next Business</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">F1</span><div><div class="rule-body">Find a painful, expensive, and repeated manual process — then automate it with AI</div><div class="rule-note">Resume screening, legal document review, financial report generation, customer support. All gold mines.</div></div></li>
+        <li class="rule-item"><span class="rule-num">F2</span><div><div class="rule-body">Look for markets where the incumbent software is old and ugly</div><div class="rule-note">Enterprise software from 2010 being used in HR, legal, accounting — these are begging to be disrupted by a 22-year-old with AI skills.</div></div></li>
+        <li class="rule-item"><span class="rule-num">F3</span><div><div class="rule-body">Build where you have domain unfair advantage</div><div class="rule-note">You understand job applications deeply. You understand finance conceptually. These are your beachheads — not random ideas.</div></div></li>
+        <li class="rule-item"><span class="rule-num">F4</span><div><div class="rule-body">Charge from day 1 — free users tell you nothing</div><div class="rule-note">The moment someone pays, you have signal. Free signups are vanity. Revenue is validation.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 07 FINANCE ── -->
+  <div id="biz-finance" class="biz-section" style="display:none">
+    <div class="label">Step 07 — High Finance + Wealth Strategy</div>
+    <div class="card" style="margin-bottom:1px">
+      <div class="label">Finance Career Comparison</div>
+      <table class="fin-table">
+        <tr><th>Role</th><th>Entry Comp (India)</th><th>Senior Comp</th><th>Difficulty</th><th>Lifestyle</th></tr>
+        <tr><td>Investment Banking</td><td class="mid-txt">₹25–50L/yr</td><td class="good-txt">₹1–3Cr/yr</td><td class="bad-txt">Extreme</td><td>80–100 hr/wk until VP</td></tr>
+        <tr><td>Private Equity</td><td class="mid-txt">₹40–80L/yr</td><td class="good-txt">₹2–10Cr+/yr</td><td class="bad-txt">Extreme (IB first)</td><td>Better than IB at senior level</td></tr>
+        <tr><td>Hedge Fund / Quant</td><td class="good-txt">₹50L–1Cr/yr</td><td class="good-txt">₹3–20Cr+/yr</td><td class="bad-txt">Extreme (math required)</td><td>Varies — some very good</td></tr>
+        <tr><td>Venture Capital</td><td class="bad-txt">₹15–30L/yr</td><td class="mid-txt">₹50L–2Cr/yr</td><td class="mid-txt">High (network-gated)</td><td>Good — intellectually rich</td></tr>
+        <tr><td>AI Founder (SaaS)</td><td class="bad-txt">₹0–5L yr 1–2</td><td class="good-txt">Unlimited (equity)</td><td class="mid-txt">Very High (self-directed)</td><td>Brutal early, excellent at scale</td></tr>
+      </table>
+    </div>
+    <div class="card card--good">
+      <div class="label">AI + Finance = Maximum Leverage</div>
+      <div class="body-txt" style="margin-bottom:14px">This is the most important paragraph in this entire plan. The next decade will see AI destroy entire layers of financial analysis. Junior analysts, associate-level research, routine modeling — all automatable. But the people who will win are those who can build the AI tools AND understand finance deeply enough to know what the AI should produce. That is a 500-person market globally right now. You can be in it by 22.</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">Study: Corporate finance, valuation (DCF, comps, LBO basics), financial statements</div></div></li>
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">Build: AI tools that automate financial analysis workflows</div></div></li>
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">Target: Fintech startups, hedge funds with tech mandates, AI-native finance firms</div></div></li>
+        <li class="rule-item"><span class="rule-num">→</span><div><div class="rule-body">Resources: Damodaran (valuation), WSP (modeling), fast.ai (AI), Anthropic docs (LLMs)</div></div></li>
+      </ul>
+    </div>
+    <div class="card card--pending">
+      <div class="label">Which Finance Path Fits Your Personality</div>
+      <div class="body-txt">Your profile — high ambition, systems thinking, impatience, AI-native — aligns most with <strong style="color:var(--white)">Venture Capital or Quant Finance</strong> rather than IB. IB rewards compliance, hierarchy, and grinding spreadsheets. VC rewards pattern recognition, network, and founder empathy — traits you already have. Quant rewards raw intelligence and systems thinking. IB is the fallback, not the goal.</div>
+    </div>
+  </div>
+
+  <!-- ── 08 DISCIPLINE ── -->
+  <div id="biz-discipline" class="biz-section" style="display:none">
+    <div class="label">Step 08 — Productivity + Discipline System</div>
+    <div class="g2" style="gap:1px">
+      <div class="card card--good">
+        <div class="label" style="color:var(--good)">Mandatory Habits — Non-Negotiable</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num">D1</span><div><div class="rule-body">Daily output log — write what you shipped, not what you studied</div><div class="rule-note">At the end of every day: "What did I build/ship/create today?" If the answer is nothing, that's your signal.</div></div></li>
+          <li class="rule-item"><span class="rule-num">D2</span><div><div class="rule-body">Weekly review every Sunday — 30 min</div><div class="rule-note">What progressed? What stalled? What are the 3 priorities next week? This single habit prevents 80% of drift.</div></div></li>
+          <li class="rule-item"><span class="rule-num">D3</span><div><div class="rule-body">One deep work block per domain per day</div><div class="rule-note">Business: 45 min. Study: 2 blocks of 50 min. Gym: 60 min. Non-negotiable — even on bad days.</div></div></li>
+          <li class="rule-item"><span class="rule-num">D4</span><div><div class="rule-body">Never miss twice — the only rule that matters</div><div class="rule-note">One skip is human. Two is a pattern. Three is a new identity. The second miss is the catastrophic one.</div></div></li>
+        </ul>
+      </div>
+      <div class="card card--bad">
+        <div class="label" style="color:var(--bad)">Habits That Destroy Progress</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Passive consumption disguised as work</div><div class="rule-note">Watching founder interviews, reading AI newsletters, scrolling LinkedIn. This feels productive. It is not building.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Starting new systems when old ones feel boring</div><div class="rule-note">The urge to redesign your productivity system is procrastination wearing a suit. Execute the current system.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Optimizing for learning instead of output</div><div class="rule-note">The market does not pay for knowledge. It pays for products, results, and shipped work. Ship more.</div></div></li>
+          <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Social media during work hours</div><div class="rule-note">Phone in another room. Not on silent. Another room. This is not optional.</div></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1px">
+      <div class="label">Anti-Procrastination System</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">A1</span><div><div class="rule-body">2-minute rule: if the next step takes under 2 minutes, do it immediately</div></div></li>
+        <li class="rule-item"><span class="rule-num">A2</span><div><div class="rule-body">Implementation intentions: "At 20:30, I will open VS Code and write the [specific function]"</div><div class="rule-note">Not "I'll work on my project tonight." Specific time + specific action = 3x higher completion rate.</div></div></li>
+        <li class="rule-item"><span class="rule-num">A3</span><div><div class="rule-body">Shrink the task: "I'll just write one function" — then keep going</div><div class="rule-note">Starting is the hardest part. The minimum viable task gets you in motion. Motion creates momentum.</div></div></li>
+        <li class="rule-item"><span class="rule-num">A4</span><div><div class="rule-body">Public commitment — post your next milestone before you build it</div><div class="rule-note">Social accountability is the most powerful anti-procrastination tool available for free.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 09 TIMELINE ── -->
+  <div id="biz-timeline" class="biz-section" style="display:none">
+    <div class="label">Step 09 — Long-Term Timeline (Age 18 → 26)</div>
+    <div class="card">
+      <div class="yr-row">
+        <div class="yr-age">18</div>
+        <div class="yr-content">
+          <div class="yr-title">Foundation Year — Ship the First Thing</div>
+          <div class="yr-tags"><span class="badge badge-good">MVP Live</span><span class="badge badge-mid">10 Users</span><span class="badge badge-pending">Python Solid</span></div>
+          <div class="yr-body">Launch AI resume platform. Get first 10 paying users. Hit 95%+ boards. Apply to top universities. Build GitHub to 4 real projects. Daily gym. 65 kg target physique.</div>
+        </div>
+      </div>
+      <div class="yr-row">
+        <div class="yr-age">19</div>
+        <div class="yr-content">
+          <div class="yr-title">University Year 1 — Build + Network Simultaneously</div>
+          <div class="yr-tags"><span class="badge badge-good">₹50k MRR</span><span class="badge badge-mid">Internship</span><span class="badge badge-pending">ML Basics</span></div>
+          <div class="yr-body">Grow SaaS to ₹50k MRR or pivot to second product. Secure first internship (startup or fund). Learn ML fundamentals. Build 10 relationships with founders/analysts. Launch second AI project.</div>
+        </div>
+      </div>
+      <div class="yr-row">
+        <div class="yr-age">20</div>
+        <div class="yr-content">
+          <div class="yr-title">Year 2 — Technical Depth + First Real Business</div>
+          <div class="yr-tags"><span class="badge badge-good">LLM Engineering</span><span class="badge badge-mid">₹1L MRR</span><span class="badge badge-pending">Research Collab</span></div>
+          <div class="yr-body">LLM engineering fluency. SaaS at ₹1L MRR or shut down and rebuild. Research collaboration with professor. First public talk or conference. Hackathon win (national level).</div>
+        </div>
+      </div>
+      <div class="yr-row">
+        <div class="yr-age">21</div>
+        <div class="yr-content">
+          <div class="yr-title">Year 3 — Operator Mode</div>
+          <div class="yr-tags"><span class="badge badge-good">Elite Internship</span><span class="badge badge-good">AI Agent Apps</span><span class="badge badge-mid">Finance Literacy</span></div>
+          <div class="yr-body">Elite summer internship (top startup, fund, or IB). AI agent applications shipped. Financial modeling competency. LinkedIn presence at 5k+ followers. Consider raising pre-seed if product has traction.</div>
+        </div>
+      </div>
+      <div class="yr-row">
+        <div class="yr-age">22</div>
+        <div class="yr-content">
+          <div class="yr-title">Year 4 — Graduation + Decision Point</div>
+          <div class="yr-tags"><span class="badge badge-good">Degree</span><span class="badge badge-good">Launch or Join</span><span class="badge badge-mid">₹5L+ MRR</span></div>
+          <div class="yr-body">Graduate with strong GPA + impressive portfolio. Decision: launch full-time startup (if MRR exists) OR join elite company (Google DeepMind, Sequoia, top hedge fund) for 2 years. Either path leads to the same destination.</div>
+        </div>
+      </div>
+      <div class="yr-row">
+        <div class="yr-age">24</div>
+        <div class="yr-content">
+          <div class="yr-title">Year 6 — First Major Milestone</div>
+          <div class="yr-tags"><span class="badge badge-good">Founder / Senior Role</span><span class="badge badge-good">₹1Cr+ income</span></div>
+          <div class="yr-body">Either: Startup with seed/Series A funding and team. Or: Senior role at top firm with ₹1Cr+ compensation. Both are realistic if years 18–22 are executed at this plan's standard.</div>
+        </div>
+      </div>
+      <div class="yr-row">
+        <div class="yr-age">26+</div>
+        <div class="yr-content">
+          <div class="yr-title">Compounding Phase — The Gap Opens</div>
+          <div class="yr-tags"><span class="badge badge-good">Financially Elite</span><span class="badge badge-good">Technical Authority</span></div>
+          <div class="yr-body">At 26, if you executed from 18, you have 8 years of compounding advantage over peers. The gap between you and average is not bridgeable anymore. This is when the system pays dividends that feel unreal to people who didn't build it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 10 DAILY OS ── -->
+  <div id="biz-daily" class="biz-section" style="display:none">
+    <div class="label">Step 10 — Daily Operating System</div>
+    <div class="g2" style="gap:1px;margin-bottom:1px">
+      <div class="card">
+        <div class="label">Daily Tasks (Every Day)</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num">AM</span><div><div class="rule-body">05:30 wake → water → 3 priorities review → study sprint (20 min)</div></div></li>
+          <li class="rule-item"><span class="rule-num">D1</span><div><div class="rule-body">Study Block 1 — 50 min deep work (hardest subject)</div></div></li>
+          <li class="rule-item"><span class="rule-num">D2</span><div><div class="rule-body">Study Block 2 — 45 min active recall</div></div></li>
+          <li class="rule-item"><span class="rule-num">D3</span><div><div class="rule-body">Gym — 60 min PPL session, logged</div></div></li>
+          <li class="rule-item"><span class="rule-num">D4</span><div><div class="rule-body">Business block — 45 min, one specific deliverable</div></div></li>
+          <li class="rule-item"><span class="rule-num">D5</span><div><div class="rule-body">Study Block 3 — 30 min practice problems</div></div></li>
+          <li class="rule-item"><span class="rule-num">PM</span><div><div class="rule-body">21:45 — write tomorrow's 3 priorities. 22:00 — sleep.</div></div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="label">Weekly Tasks (Every Week)</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num">W1</span><div><div class="rule-body">Sunday 30-min review: what progressed, what stalled, 3 priorities next week</div></div></li>
+          <li class="rule-item"><span class="rule-num">W2</span><div><div class="rule-body">One LinkedIn/X post documenting your build progress</div></div></li>
+          <li class="rule-item"><span class="rule-num">W3</span><div><div class="rule-body">5 cold emails to founders, analysts, or professors</div></div></li>
+          <li class="rule-item"><span class="rule-num">W4</span><div><div class="rule-body">One new GitHub commit to active project (minimum)</div></div></li>
+          <li class="rule-item"><span class="rule-num">W5</span><div><div class="rule-body">Review MRR / user count on SaaS product</div></div></li>
+          <li class="rule-item"><span class="rule-num">W6</span><div><div class="rule-body">Read one chapter of finance or AI non-fiction</div></div></li>
+          <li class="rule-item"><span class="rule-num">W7</span><div><div class="rule-body">Measure body weight + track gym progression</div></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="g2" style="gap:1px">
+      <div class="card card--good">
+        <div class="label">AI Learning Priorities (This Month)</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num">1</span><div><div class="rule-body">Finish AI resume MVP — Python + OpenAI API + Streamlit</div></div></li>
+          <li class="rule-item"><span class="rule-num">2</span><div><div class="rule-body">Add interview prep module to existing product</div></div></li>
+          <li class="rule-item"><span class="rule-num">3</span><div><div class="rule-body">Integrate Razorpay payment — get first paying user</div></div></li>
+          <li class="rule-item"><span class="rule-num">4</span><div><div class="rule-body">Learn RAG basics (LangChain + vector DB) for next project</div></div></li>
+        </ul>
+      </div>
+      <div class="card card--mid">
+        <div class="label">Long-Term Milestones to Track</div>
+        <ul class="rule-list">
+          <li class="rule-item"><span class="rule-num">M1</span><div><div class="rule-body">First paying user on SaaS product</div></div></li>
+          <li class="rule-item"><span class="rule-num">M2</span><div><div class="rule-body">₹10k MRR — product market fit signal</div></div></li>
+          <li class="rule-item"><span class="rule-num">M3</span><div><div class="rule-body">Top university admission confirmed</div></div></li>
+          <li class="rule-item"><span class="rule-num">M4</span><div><div class="rule-body">First internship at startup / fund</div></div></li>
+          <li class="rule-item"><span class="rule-num">M5</span><div><div class="rule-body">65 kg lean physique achieved</div></div></li>
+          <li class="rule-item"><span class="rule-num">M6</span><div><div class="rule-body">4 real GitHub projects with live demos</div></div></li>
+          <li class="rule-item"><span class="rule-num">M7</span><div><div class="rule-body">₹1L MRR or Series A / job offer by 22</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FITNESS
+═══════════════════════════════════════════ -->
+<section id="tab-fit" class="tab">
+  <div class="heading">Fitness System</div>
+  <div class="subhead">PPL 6-Day Split · Progressive Overload · 52 → 65 kg Lean Mass</div>
+
+  <div class="alert alert-bad">
+    <div class="alert-icon">⚠</div>
+    <div><strong>Critical:</strong> At 52 kg and 5'10" you are clinically underweight for your goals. Under-eating is your biggest enemy. Every missed calorie is a missed gram of muscle. Eating IS training — treat it that way.</div>
+  </div>
+
+  <div class="g3" style="margin-bottom:1px">
+    <div class="metric"><div class="metric-n">2800<span class="metric-u">kcal</span></div><div class="metric-l">Daily Target</div></div>
+    <div class="metric"><div class="metric-n">160<span class="metric-u">g</span></div><div class="metric-l">Protein / Day</div></div>
+    <div class="metric"><div class="metric-n">6<span class="metric-u">mo</span></div><div class="metric-l">Phase 1</div></div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="label">Weekly Training Split</div>
+    <div class="wk-wrap g7">
+      <div class="wk-day"><div class="wk-label">Mon</div><div class="wk-badge wk-push">PUSH<br>A</div></div>
+      <div class="wk-day"><div class="wk-label">Tue</div><div class="wk-badge wk-pull">PULL<br>A</div></div>
+      <div class="wk-day"><div class="wk-label">Wed</div><div class="wk-badge wk-legs">LEGS<br>A</div></div>
+      <div class="wk-day"><div class="wk-label">Thu</div><div class="wk-badge wk-push">PUSH<br>B</div></div>
+      <div class="wk-day"><div class="wk-label">Fri</div><div class="wk-badge wk-pull">PULL<br>B</div></div>
+      <div class="wk-day"><div class="wk-label">Sat</div><div class="wk-badge wk-legs">LEGS<br>B</div></div>
+      <div class="wk-day"><div class="wk-label">Sun</div><div class="wk-badge wk-rest">REST</div></div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:1px;gap:1px">
+    <div class="card">
+      <div class="label">Push A — Chest · Shoulders · Triceps</div>
+      <div class="ex-table">
+        <div class="ex-head"><span>Exercise</span><span>Sets×Reps</span><span>Tempo</span><span>Note</span></div>
+        <div class="ex-row-t"><span class="ex-name">Flat Barbell Press</span><span class="ex-sets">4 × 6–10</span><span class="ex-tempo">3-1-1</span><span class="ex-note">Primary</span></div>
+        <div class="ex-row-t"><span class="ex-name">Incline DB Press</span><span class="ex-sets">3 × 8–12</span><span class="ex-tempo">3-0-1</span><span class="ex-note">Upper</span></div>
+        <div class="ex-row-t"><span class="ex-name">Cable Fly</span><span class="ex-sets">3 × 12–15</span><span class="ex-tempo">2-1-1</span><span class="ex-note">Squeeze</span></div>
+        <div class="ex-row-t"><span class="ex-name">Seated OHP (BB)</span><span class="ex-sets">4 × 8–12</span><span class="ex-tempo">3-0-1</span><span class="ex-note">Width</span></div>
+        <div class="ex-row-t"><span class="ex-name">Lateral Raises</span><span class="ex-sets">4 × 15–20</span><span class="ex-tempo">2-0-2</span><span class="ex-note">Slow</span></div>
+        <div class="ex-row-t"><span class="ex-name">Tricep Pushdown</span><span class="ex-sets">3 × 12–15</span><span class="ex-tempo">2-1-1</span><span class="ex-note">Cable</span></div>
+        <div class="ex-row-t"><span class="ex-name">OH Tricep Extension</span><span class="ex-sets">3 × 10–12</span><span class="ex-tempo">2-0-1</span><span class="ex-note">Longhead</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Pull A — Back · Biceps · Rear Delt</div>
+      <div class="ex-table">
+        <div class="ex-head"><span>Exercise</span><span>Sets×Reps</span><span>Tempo</span><span>Note</span></div>
+        <div class="ex-row-t"><span class="ex-name">Weighted Pull-up</span><span class="ex-sets">4 × 6–10</span><span class="ex-tempo">3-1-1</span><span class="ex-note">V-taper</span></div>
+        <div class="ex-row-t"><span class="ex-name">Barbell Row</span><span class="ex-sets">4 × 8–10</span><span class="ex-tempo">3-1-1</span><span class="ex-note">Thickness</span></div>
+        <div class="ex-row-t"><span class="ex-name">Seated Cable Row</span><span class="ex-sets">3 × 10–12</span><span class="ex-tempo">3-0-1</span><span class="ex-note">Mid-back</span></div>
+        <div class="ex-row-t"><span class="ex-name">Face Pulls</span><span class="ex-sets">4 × 15–20</span><span class="ex-tempo">2-1-2</span><span class="ex-note">Rear delt</span></div>
+        <div class="ex-row-t"><span class="ex-name">DB Curl</span><span class="ex-sets">3 × 10–12</span><span class="ex-tempo">3-0-1</span><span class="ex-note">Peak</span></div>
+        <div class="ex-row-t"><span class="ex-name">Hammer Curl</span><span class="ex-sets">3 × 10–12</span><span class="ex-tempo">2-0-1</span><span class="ex-note">Brachialis</span></div>
+        <div class="ex-row-t"><span class="ex-name">Incline DB Curl</span><span class="ex-sets">2 × 12</span><span class="ex-tempo">3-1-1</span><span class="ex-note">Stretch</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Legs A — Quad Dominant</div>
+      <div class="ex-table">
+        <div class="ex-head"><span>Exercise</span><span>Sets×Reps</span><span>Tempo</span><span>Note</span></div>
+        <div class="ex-row-t"><span class="ex-name">Barbell Squat</span><span class="ex-sets">4 × 6–10</span><span class="ex-tempo">3-1-1</span><span class="ex-note">Depth</span></div>
+        <div class="ex-row-t"><span class="ex-name">Leg Press</span><span class="ex-sets">3 × 12–15</span><span class="ex-tempo">3-0-1</span><span class="ex-note">Volume</span></div>
+        <div class="ex-row-t"><span class="ex-name">Bulgarian Split Squat</span><span class="ex-sets">3 × 10 ea</span><span class="ex-tempo">3-0-1</span><span class="ex-note">Unilateral</span></div>
+        <div class="ex-row-t"><span class="ex-name">Leg Extension</span><span class="ex-sets">3 × 12–15</span><span class="ex-tempo">2-1-1</span><span class="ex-note">Isolation</span></div>
+        <div class="ex-row-t"><span class="ex-name">Lying Leg Curl</span><span class="ex-sets">3 × 12–15</span><span class="ex-tempo">3-1-1</span><span class="ex-note">Hamstring</span></div>
+        <div class="ex-row-t"><span class="ex-name">Standing Calf Raise</span><span class="ex-sets">5 × 15–20</span><span class="ex-tempo">2-2-1</span><span class="ex-note">Slow</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Nutrition Protocol — No Fruits</div>
+      <div class="pb-wrap"><div class="pb-row"><span>Calories</span><span class="pb-val">2800–3000 kcal</span></div><div class="pb-track"><div class="pb-fill" style="width:100%;background:var(--white)"></div></div></div>
+      <div class="pb-wrap"><div class="pb-row"><span>Protein</span><span class="pb-val">155–165 g</span></div><div class="pb-track"><div class="pb-fill" style="width:90%;background:var(--good)"></div></div></div>
+      <div class="pb-wrap"><div class="pb-row"><span>Carbohydrates</span><span class="pb-val">360–400 g</span></div><div class="pb-track"><div class="pb-fill" style="width:82%;background:var(--gray-400)"></div></div></div>
+      <div class="pb-wrap"><div class="pb-row"><span>Fats</span><span class="pb-val">70–80 g</span></div><div class="pb-track"><div class="pb-fill" style="width:55%;background:var(--gray-600)"></div></div></div>
+      <div class="hr"></div>
+      <div class="label" style="margin-bottom:8px">5-Meal Structure</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">M1</span><div><div class="rule-body">06:30 — 4 eggs + 80g oats + 2 glasses milk</div><div class="rule-note">~650 kcal · ~55g protein</div></div></li>
+        <li class="rule-item"><span class="rule-num">M2</span><div><div class="rule-body">10:00 — 200g paneer/chicken + 2 roti + salad</div><div class="rule-note">~550 kcal · ~40g protein</div></div></li>
+        <li class="rule-item"><span class="rule-num">M3</span><div><div class="rule-body">13:00 — Rice + dal + curd + sabzi</div><div class="rule-note">~600 kcal · ~30g protein</div></div></li>
+        <li class="rule-item"><span class="rule-num">Pre</span><div><div class="rule-body">17:30 — Bread + peanut butter + milk shake</div><div class="rule-note">~400 kcal · ~20g protein</div></div></li>
+        <li class="rule-item"><span class="rule-num">M5</span><div><div class="rule-body">20:30 — Chicken/fish 200g + sweet potato + veg</div><div class="rule-note">~600 kcal · ~45g protein</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:1px">
+    <div class="card card--good">
+      <div class="label">Progression Rule — Mandatory</div>
+      <div class="body-txt">Add <span style="color:var(--good);font-weight:500">2.5 kg</span> to compound lifts (bench, squat, row, OHP) every time you hit the top of the rep range across ALL sets. For isolation: add reps first, then weight. Log every single session. No log = no proof of progress = no accountability.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:1px">
+    <div class="card card--bad">
+      <div class="label">Critical Mistakes — Eliminate These</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Training without eating — you'll burn muscle, not build it</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Skipping legs — testosterone response, posture, and overall size depend on leg volume</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Ego lifting — form breaks = injury = weeks of zero progress</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Switching programs — this plan runs 6 months minimum before any changes</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Under 7 hours sleep — growth hormone is released in deep sleep, this is when muscle is built</div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     BUSINESS
+═══════════════════════════════════════════ -->
+<section id="tab-biz" class="tab">
+  <div class="heading">Business System</div>
+  <div class="subhead">AI Resume + Interview SaaS · 8-Week MVP · Scalable to $1M+</div>
+
+  <div class="alert alert-mid">
+    <div class="alert-icon">◈</div>
+    <div>You are 18. Zero overhead. Infinite energy. More time than any adult founder. Every week you don't build is a week someone else ships your idea. The window is open right now — use it.</div>
+  </div>
+
+  <div class="g3" style="margin-bottom:1px">
+    <div class="metric"><div class="metric-n">8<span class="metric-u">wk</span></div><div class="metric-l">MVP Deadline</div></div>
+    <div class="metric"><div class="metric-n">10<span class="metric-u">usr</span></div><div class="metric-l">First Users</div></div>
+    <div class="metric"><div class="metric-n">₹299<span class="metric-u">/mo</span></div><div class="metric-l">Price V1</div></div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="label">8-Week Execution Roadmap</div>
+    <div class="card">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-phase">Week 1–2</div></div>
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Foundation Sprint</div><div class="tl-body">Learn Python functions + APIs. Build a CLI script: paste job description → get AI-rewritten resume bullets via GPT-4o. This is your proof of concept. Ship it to yourself by end of week 2.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-phase">Week 3–4</div></div>
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Build the Web Interface</div><div class="tl-body">Wrap the script in Streamlit. User flow: paste JD + resume → click Generate → get AI-optimized bullets + ATS keyword score. No login, no payment yet. Share with 5 real people and get feedback.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-phase">Week 5–6</div></div>
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">Interview Prep Module</div><div class="tl-body">Feature 2: user enters job role + company → AI generates 20 likely interview questions + model answers tailored to their resume. This doubles product value instantly. Now you have a real two-feature product.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-phase">Week 7–8</div></div>
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-title">First Users + Monetize</div><div class="tl-body">Post on Reddit (r/jobs, r/cscareerquestions, r/india), LinkedIn, Discord job servers. Target 10 active users. Add Razorpay paywall. Charge ₹199–299/month. Getting 1 paying user changes your psychology permanently.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-phase">Month 3+</div></div>
+        <div class="tl-spine"><div class="tl-dot"></div></div>
+        <div class="tl-content"><div class="tl-title">Scale + Ivy Portfolio Asset</div><div class="tl-body">Landing page. Product Hunt launch. LinkedIn content documenting your build journey. Add cover letter gen, LinkedIn optimizer, voice mock interview. This becomes your Ivy application story: "Built an AI SaaS at 18 with X paying users."</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:1px;gap:1px">
+    <div class="card card--good">
+      <div class="label">Daily Business Block — 45 Min</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">01</span><div><div class="rule-body">Define ONE deliverable before opening your laptop</div><div class="rule-note">Not "work on AI project." Example: "Write the resume parsing function."</div></div></li>
+        <li class="rule-item"><span class="rule-num">02</span><div><div class="rule-body">Code OR ship — no passive learning during this block</div><div class="rule-note">Reading docs only counts if you produce output from it.</div></div></li>
+        <li class="rule-item"><span class="rule-num">03</span><div><div class="rule-body">End every session with "What I built today" — written</div></div></li>
+        <li class="rule-item"><span class="rule-num">04</span><div><div class="rule-body">Post weekly progress on LinkedIn or X</div><div class="rule-note">Public accountability = marketing + portfolio simultaneously.</div></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="label">Skill Stack — Build in Order</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num"><span class="badge badge-good">Now</span></span><div><div class="rule-body">Python — functions, APIs, file I/O, error handling</div></div></li>
+        <li class="rule-item"><span class="rule-num"><span class="badge badge-good">Wk 2</span></span><div><div class="rule-body">OpenAI API — prompting, system roles, temperature</div></div></li>
+        <li class="rule-item"><span class="rule-num"><span class="badge badge-good">Wk 3</span></span><div><div class="rule-body">Streamlit — web apps with zero frontend needed</div></div></li>
+        <li class="rule-item"><span class="rule-num"><span class="badge badge-mid">Wk 5</span></span><div><div class="rule-body">HTML + CSS — landing page only, nothing more</div></div></li>
+        <li class="rule-item"><span class="rule-num"><span class="badge badge-mid">Wk 7</span></span><div><div class="rule-body">Razorpay / Gumroad — payment integration</div></div></li>
+        <li class="rule-item"><span class="rule-num"><span class="badge badge-pending">Mo 3</span></span><div><div class="rule-body">Copywriting — landing page that actually converts</div></div></li>
+        <li class="rule-item"><span class="rule-num"><span class="badge badge-pending">Mo 4</span></span><div><div class="rule-body">Excel + Financial Modeling — for IB career track</div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ACADEMICS
+═══════════════════════════════════════════ -->
+<section id="tab-acad" class="tab">
+  <div class="heading">Academic System</div>
+  <div class="subhead">95%+ Boards · Ivy League Positioning · Deep Work Protocol</div>
+
+  <div class="g2" style="gap:1px">
+    <div class="card card--good">
+      <div class="label">Study Architecture</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num">B1</span><div><div class="rule-body">16:00 — 50 min deep work, hardest subject</div><div class="rule-note">Phone in another room. Full focus. Zero interruptions.</div></div></li>
+        <li class="rule-item"><span class="rule-num">BR</span><div><div class="rule-body">10 min break — walk + water, no screens</div><div class="rule-note">Brain consolidates during movement, not scrolling.</div></div></li>
+        <li class="rule-item"><span class="rule-num">B2</span><div><div class="rule-body">45 min active recall — close book, write everything</div><div class="rule-note">Check gaps after. This method beats passive reading 3x.</div></div></li>
+        <li class="rule-item"><span class="rule-num">B3</span><div><div class="rule-body">21:00 — 30 min practice problems, timed, no notes</div><div class="rule-note">Simulate exam conditions. A chapter isn't done until you can solve problems cold.</div></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="label">Subject Priority Matrix</div>
+      <div class="score-row"><div class="score-lbl">Mathematics</div><div class="score-track"><div class="score-fill" style="width:100%;background:var(--bad)"></div></div><div class="score-val" style="color:var(--bad)">P1</div></div>
+      <div class="score-row"><div class="score-lbl">Physics</div><div class="score-track"><div class="score-fill" style="width:90%;background:var(--bad)"></div></div><div class="score-val" style="color:var(--bad)">P1</div></div>
+      <div class="score-row"><div class="score-lbl">Chemistry</div><div class="score-track"><div class="score-fill" style="width:78%;background:var(--mid)"></div></div><div class="score-val" style="color:var(--mid)">P2</div></div>
+      <div class="score-row"><div class="score-lbl">Economics / CS</div><div class="score-track"><div class="score-fill" style="width:68%;background:var(--mid)"></div></div><div class="score-val" style="color:var(--mid)">P2</div></div>
+      <div class="score-row"><div class="score-lbl">English</div><div class="score-track"><div class="score-fill" style="width:48%;background:var(--good)"></div></div><div class="score-val" style="color:var(--good)">P3</div></div>
+      <div style="font-size:9px;color:var(--gray-700);margin-top:12px;letter-spacing:0.08em">P1 = most marks at risk · study first, always</div>
+    </div>
+  </div>
+
+  <div style="margin-top:1px">
+    <div class="card card--pending">
+      <div class="label">Ivy League Positioning Checklist</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div><div class="rule-body">Academic consistency — top percentile, not just exam peaks</div><div class="rule-note">One bad term anchors your narrative. Consistency beats spikes.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--good)">✓</span><div><div class="rule-body">Build the AI business NOW — this is your leadership proof point</div><div class="rule-note">Impact + initiative at 18. Rare. Ivy readers remember this.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--mid)">○</span><div><div class="rule-body">SAT/ACT preparation — start 6 months before target test date</div><div class="rule-note">Khan Academy SAT (free). Target 1500+ for Ivy range.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--mid)">○</span><div><div class="rule-body">One deep extracurricular — not 10 surface-level clubs</div><div class="rule-note">Depth > breadth. Your AI biz + finance angle = powerful narrative.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--gray-600)">○</span><div><div class="rule-body">Cold email 1 professor per week for research / internship</div><div class="rule-note">One yes changes your application. Send the emails.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--gray-600)">○</span><div><div class="rule-body">Build a specific personal narrative</div><div class="rule-note">Not "I want to succeed." Systems thinker building AI tools at 18 with finance ambitions.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:1px">
+    <div class="card card--bad">
+      <div class="label">Academic Failure Patterns — Eliminate These</div>
+      <ul class="rule-list">
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Reactive studying — cramming before exams only</div><div class="rule-note">Spaced repetition beats mass repetition 2–3x. Review daily, not weekly.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Passive reading — highlighting and re-reading is nearly useless</div><div class="rule-note">Active recall is the only evidence-backed method for long-term retention.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">Avoiding hard subjects until forced</div><div class="rule-note">The subject you avoid most will cost you the most marks.</div></div></li>
+        <li class="rule-item"><span class="rule-num" style="color:var(--bad)">✕</span><div><div class="rule-body">No practice problems — "I understand it" ≠ "I can solve it"</div><div class="rule-note">Exam conditions: timed, no notes, first attempt. Simulate this weekly.</div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ROUTINE
+═══════════════════════════════════════════ -->
+<section id="tab-rout" class="tab">
+  <div class="heading">Daily Routine</div>
+  <div class="subhead">05:30 Wake · Structured · Non-Negotiable · Every Day</div>
+
+  <div class="g2" style="gap:1px">
+    <div class="card">
+      <div class="label">Morning</div>
+      <div class="rt-item"><div class="rt-time">05:30</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Hard wake. Alarm across the room.</div><div class="rt-sub">Feet on floor in 5 seconds. No snooze. No negotiation.</div></div></div>
+      <div class="rt-item"><div class="rt-time">05:33</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">500ml cold water + face wash</div><div class="rt-sub">Activates CNS. No phone first 30 minutes — hard rule.</div></div></div>
+      <div class="rt-item"><div class="rt-time">05:36</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Read today's 3 priorities (written last night)</div><div class="rt-sub">2 minutes. Sets mental direction before the day shapes itself.</div></div></div>
+      <div class="rt-item"><div class="rt-time">05:40</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">20-min study sprint — hardest subject</div><div class="rt-sub">Morning brain = peak cognitive capacity. Exploit it.</div></div></div>
+      <div class="rt-item"><div class="rt-time">06:30</div><div class="rt-spine"><div class="rt-dot"></div></div><div class="rt-body"><div class="rt-task">Breakfast — 4 eggs + oats + milk</div><div class="rt-sub">600+ kcal. 50g+ protein. Start the anabolic process early.</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">School + Afternoon</div>
+      <div class="rt-item"><div class="rt-time">School</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Front row or row 2. Always.</div><div class="rt-sub">Physical position forces attention. Non-negotiable.</div></div></div>
+      <div class="rt-item"><div class="rt-time">Notes</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Active notes — rewrite concept in your own words</div><div class="rt-sub">Not copying. Processing. Huge difference for retention.</div></div></div>
+      <div class="rt-item"><div class="rt-time">Breaks</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">No mindless scrolling during school breaks</div><div class="rt-sub">Walk or review notes. Brain consolidates through movement.</div></div></div>
+      <div class="rt-item"><div class="rt-time">16:00</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Study Block 1 — 50 min deep work</div><div class="rt-sub">Phone in another room. Hardest subject. Full focus.</div></div></div>
+      <div class="rt-item"><div class="rt-time">17:30</div><div class="rt-spine"><div class="rt-dot"></div></div><div class="rt-body"><div class="rt-task">Pre-workout meal + Study Block 2 (active recall)</div><div class="rt-sub">45 min recall session. Then gym immediately after.</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Evening + Gym</div>
+      <div class="rt-item"><div class="rt-time">18:00</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">GYM — today's PPL session</div><div class="rt-sub">Log every set. Progressive overload tracked. Zero ego lifting.</div></div></div>
+      <div class="rt-item"><div class="rt-time">19:30</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Post-workout meal — high protein</div><div class="rt-sub">Chicken/fish + rice + veg. 600+ kcal. Eat within 60 min.</div></div></div>
+      <div class="rt-item"><div class="rt-time">20:30</div><div class="rt-spine"><div class="rt-dot"></div></div><div class="rt-body"><div class="rt-task">Business block — 45 min, one specific task</div><div class="rt-sub">Code or ship. Define the deliverable first. End with build log.</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Night Protocol</div>
+      <div class="rt-item"><div class="rt-time">21:00</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Study Block 3 — 30 min practice problems</div><div class="rt-sub">Timed. No notes. Exam simulation. Non-negotiable.</div></div></div>
+      <div class="rt-item"><div class="rt-time">21:45</div><div class="rt-spine"><div class="rt-dot"></div><div class="rt-line"></div></div><div class="rt-body"><div class="rt-task">Review day + write tomorrow's 3 priorities</div><div class="rt-sub">3 wins. 3 priorities. On paper. 5 minutes. Never skip this.</div></div></div>
+      <div class="rt-item"><div class="rt-time">22:00</div><div class="rt-spine"><div class="rt-dot"></div></div><div class="rt-body"><div class="rt-task">Screens off. Sleep. Hard cutoff.</div><div class="rt-sub">7.5 hrs minimum. GH is released in deep sleep. Protect this every night.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     HABITS
+═══════════════════════════════════════════ -->
+<section id="tab-hab" class="tab">
+  <div class="heading">Habit Tracker</div>
+  <div class="subhead">Daily Execution Log · Tap to Mark Complete</div>
+
+  <div class="g2" style="margin-bottom:1px;gap:1px">
+    <div class="metric"><div class="metric-n" id="hdn">0</div><div class="metric-l">Completed Today</div></div>
+    <div class="metric"><div class="metric-n" id="hpn">0<span class="metric-u">%</span></div><div class="metric-l">Daily Completion</div></div>
+  </div>
+
+  <div style="margin-top:1px;display:flex;flex-direction:column;gap:1px">
+    <div class="card">
+      <div class="label">Fitness & Nutrition</div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Gym session completed — logged every set</div><div class="hab-cat" style="color:var(--bad);border-color:var(--bad-border)">Fitness</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Hit 2800+ kcal today</div><div class="hab-cat" style="color:var(--bad);border-color:var(--bad-border)">Nutrition</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Hit 155g+ protein today</div><div class="hab-cat" style="color:var(--bad);border-color:var(--bad-border)">Nutrition</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Ate all 5 meals on schedule</div><div class="hab-cat" style="color:var(--bad);border-color:var(--bad-border)">Nutrition</div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Academics</div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Study Block 1 — 50 min deep work</div><div class="hab-cat" style="color:var(--mid);border-color:var(--mid-border)">Study</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Study Block 2 — 45 min active recall</div><div class="hab-cat" style="color:var(--mid);border-color:var(--mid-border)">Study</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Study Block 3 — 30 min practice problems</div><div class="hab-cat" style="color:var(--mid);border-color:var(--mid-border)">Study</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">No phone during any study block</div><div class="hab-cat" style="color:var(--pending);border-color:var(--pending-border)">Discipline</div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Business</div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">45 min business block completed</div><div class="hab-cat" style="color:var(--good);border-color:var(--good-border)">Build</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Specific deliverable defined before starting</div><div class="hab-cat" style="color:var(--good);border-color:var(--good-border)">Build</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Build log written — "what I built today"</div><div class="hab-cat" style="color:var(--good);border-color:var(--good-border)">Build</div></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Discipline</div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Woke at 05:30 — no snooze</div><div class="hab-cat" style="color:var(--pending);border-color:var(--pending-border)">System</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">3 priorities written for tomorrow</div><div class="hab-cat" style="color:var(--pending);border-color:var(--pending-border)">System</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">Asleep by 22:00</div><div class="hab-cat" style="color:var(--pending);border-color:var(--pending-border)">System</div></div>
+      <div class="hab-item" onclick="th(this)"><div class="hab-cb"></div><div class="hab-label">No mindless scrolling during work blocks</div><div class="hab-cat" style="color:var(--pending);border-color:var(--pending-border)">System</div></div>
+    </div>
+  </div>
+
+  <div id="hcm" style="display:none;margin-top:1px" class="alert alert-pending">
+    <div class="alert-icon">◈</div>
+    <div id="hcmt"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TIMER
+═══════════════════════════════════════════ -->
+<section id="tab-tmr" class="tab">
+  <div class="heading">Focus Timer</div>
+  <div class="subhead">Deep Work · Pomodoro · Study Blocks</div>
+
+  <div class="timer-box">
+    <div class="timer-num" id="tdisp">50:00</div>
+    <div class="timer-mode" id="tmode">Deep Work Block</div>
+    <div class="timer-btns" style="margin-bottom:2px">
+      <button class="t-btn sel" onclick="stmr(50,'Deep Work Block',this)">50 min</button>
+      <button class="t-btn" onclick="stmr(45,'Active Recall',this)">45 min</button>
+      <button class="t-btn" onclick="stmr(30,'Practice Problems',this)">30 min</button>
+      <button class="t-btn" onclick="stmr(45,'Business Block',this)">Business</button>
+      <button class="t-btn" onclick="stmr(10,'Break',this)">10 min</button>
+    </div>
+    <div class="timer-btns">
+      <button class="t-btn" onclick="startT()">Start</button>
+      <button class="t-btn" onclick="pauseT()">Pause</button>
+      <button class="t-btn" onclick="resetT()">Reset</button>
+    </div>
+  </div>
+
+  <div class="card card--white">
+    <div class="label">Deep Work Rules — Enforced</div>
+    <ul class="rule-list">
+      <li class="rule-item"><span class="rule-num">01</span><div class="rule-body">Phone in another room — not silent, not face-down. Another room.</div></li>
+      <li class="rule-item"><span class="rule-num">02</span><div class="rule-body">Define the exact task on paper before clicking Start</div></li>
+      <li class="rule-item"><span class="rule-num">03</span><div class="rule-body">No mid-session stops — if you stop the timer, the session is void</div></li>
+      <li class="rule-item"><span class="rule-num">04</span><div class="rule-body">Break = walk + water only. No screens during 10 min breaks.</div></li>
+      <li class="rule-item"><span class="rule-num">05</span><div class="rule-body">3 blocks minimum per day = 2h 20m. This is the floor, not the ceiling.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     COACH
+═══════════════════════════════════════════ -->
+<section id="tab-coach" class="tab">
+  <div class="heading">Daily Check-In</div>
+  <div class="subhead">Accountability · Brutal Honesty · Zero Excuses</div>
+
+  <div class="coach-wrap">
+    <div class="coach-title">Coach Check-In</div>
+
+    <div class="ci-q">
+      <div class="ci-qlbl"><span class="ci-qnum">01 —</span> Did you complete your gym session today?</div>
+      <div class="ci-opts">
+        <button class="ci-opt" onclick="cis(this,'gym','yes')">Yes — logged every set</button>
+        <button class="ci-opt" onclick="cis(this,'gym','partial')">Partial — went but rushed</button>
+        <button class="ci-opt" onclick="cis(this,'gym','no')">No — skipped</button>
+      </div>
+    </div>
+
+    <div class="ci-q">
+      <div class="ci-qlbl"><span class="ci-qnum">02 —</span> Did you hit calorie and protein targets?</div>
+      <div class="ci-opts">
+        <button class="ci-opt" onclick="cis(this,'nut','yes')">Yes — 2800+ kcal + 155g protein</button>
+        <button class="ci-opt" onclick="cis(this,'nut','partial')">Partial — protein yes, calories low</button>
+        <button class="ci-opt" onclick="cis(this,'nut','no')">No — under-ate again</button>
+      </div>
+    </div>
+
+    <div class="ci-q">
+      <div class="ci-qlbl"><span class="ci-qnum">03 —</span> Did you complete all 3 study blocks?</div>
+      <div class="ci-opts">
+        <button class="ci-opt" onclick="cis(this,'std','yes')">Yes — all 3 blocks done</button>
+        <button class="ci-opt" onclick="cis(this,'std','partial')">2 out of 3</button>
+        <button class="ci-opt" onclick="cis(this,'std','no')">No — didn't study properly</button>
+      </div>
+    </div>
+
+    <div class="ci-q">
+      <div class="ci-qlbl"><span class="ci-qnum">04 —</span> Did you complete your business block?</div>
+      <div class="ci-opts">
+        <button class="ci-opt" onclick="cis(this,'biz','yes')">Yes — shipped a deliverable</button>
+        <button class="ci-opt" onclick="cis(this,'biz','partial')">Worked but no clear output</button>
+        <button class="ci-opt" onclick="cis(this,'biz','no')">No — skipped</button>
+      </div>
+    </div>
+
+    <div class="ci-q">
+      <div class="ci-qlbl"><span class="ci-qnum">05 —</span> Wake time and sleep schedule?</div>
+      <div class="ci-opts">
+        <button class="ci-opt" onclick="cis(this,'slp','good')">05:30 wake · 22:00 sleep ✓</button>
+        <button class="ci-opt" onclick="cis(this,'slp','late')">Woke late / slept late</button>
+        <button class="ci-opt" onclick="cis(this,'slp','bad')">Completely off schedule</button>
+      </div>
+    </div>
+
+    <button class="ci-submit" onclick="gcr()">Get Assessment →</button>
+  </div>
+
+  <div class="coach-resp" id="cresp">
+    <div class="cr-label">Coach Assessment</div>
+    <div class="cr-text" id="crtext"></div>
+    <div class="cr-action">
+      <div class="cr-action-lbl">Next Action — Do This Now</div>
+      <div class="cr-action-txt" id="cract"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ─── CLOCK ─────────────────────────── */
+(function tick(){
+  const n=new Date(),pad=v=>String(v).padStart(2,'0');
+  document.getElementById('clk').textContent=pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+  setTimeout(tick,1000);
+})();
+
+/* ─── REMINDERS ─────────────────────── */
+(function chkRem(){
+  const n=new Date(),c=n.getHours()*60+n.getMinutes();
+  [['r530',330,390],['r700',420,480],['r1600',960,1020],['r1800',1080,1170],['r2030',1230,1290],['r2145',1305,1320],['r2200',1320,1380]].forEach(([id,s,e])=>{
+    const el=document.getElementById(id);
+    if(el) c>=s&&c<e?el.classList.add('active-now'):el.classList.remove('active-now');
+  });
+  setTimeout(chkRem,60000);
+})();
+
+/* ─── TABS ─────────────────────────── */
+function go(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  const order=['dash','fit','biz','acad','rout','hab','tmr','coach'];
+  const i=order.indexOf(id);
+  if(i>=0) document.querySelectorAll('.nbtn')[i].classList.add('on');
+}
+
+/* ─── STREAK ─────────────────────────── */
+(function(){
+  const wrap=document.getElementById('srw');
+  for(let i=0;i<30;i++){
+    const d=document.createElement('div');
+    d.className='str-cell '+(i===0?'str-today':'str-future');
+    d.textContent=i===0?'▶':String(i+1);
+    wrap.appendChild(d);
+  }
+})();
+
+/* ─── HABITS ─────────────────────────── */
+function th(el){
+  el.querySelector('.hab-cb').classList.toggle('done');
+  const tot=document.querySelectorAll('.hab-item').length;
+  const dn=document.querySelectorAll('.hab-cb.done').length;
+  const pct=Math.round(dn/tot*100);
+  document.getElementById('hdn').textContent=dn;
+  document.getElementById('hpn').innerHTML=pct+'<span class="metric-u">%</span>';
+  const box=document.getElementById('hcm'),txt=document.getElementById('hcmt');
+  box.style.display='flex';
+  if(pct===100){
+    box.className='alert alert-good';
+    txt.textContent='Elite day. 100% execution. This is who you are. Tomorrow — same standard. No days off from identity.';
+  } else if(pct>=75){
+    box.className='alert alert-mid';
+    txt.textContent=pct+'% — Strong, but not complete. The '+(tot-dn)+' remaining habits are exactly where average people stop and elite people don\'t. Finish them.';
+  } else if(pct>=40){
+    box.className='alert alert-mid';
+    txt.textContent=pct+'% — Warning zone. Enough to feel busy, not enough to actually change. Either finish the day or acknowledge the gap.';
+  } else {
+    box.className='alert alert-bad';
+    txt.textContent=pct+'% — Below the floor. Every habit you skip is a vote against the person you claim you want to be. Reset now — not tomorrow.';
+  }
+}
+
+/* ─── TIMER ─────────────────────────── */
+let tSec=3000,tRun=false,tInt=null;
+function stmr(m,mode,btn){
+  clearInterval(tInt);tRun=false;tSec=m*60;
+  document.getElementById('tmode').textContent=mode;
+  utd();
+  document.querySelectorAll('.t-btn').forEach(b=>b.classList.remove('sel'));
+  if(btn)btn.classList.add('sel');
+}
+function utd(){
+  const m=Math.floor(tSec/60),s=tSec%60;
+  document.getElementById('tdisp').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function startT(){if(tRun)return;tRun=true;tInt=setInterval(()=>{tSec--;utd();if(tSec<=0){clearInterval(tInt);tRun=false;document.getElementById('tdisp').textContent='DONE';document.getElementById('tmode').textContent='Session complete — log it'}},1000)}
+function pauseT(){clearInterval(tInt);tRun=false}
+function resetT(){clearInterval(tInt);tRun=false;utd()}
+
+/* ─── COACH ─────────────────────────── */
+const CI={};
+function cis(btn,q,val){
+  btn.closest('.ci-q').querySelectorAll('.ci-opt').forEach(b=>b.classList.remove('yes-s','no-s','mid-s'));
+  const cls=val==='yes'||val==='good'?'yes-s':val==='partial'||val==='late'?'mid-s':'no-s';
+  btn.classList.add(cls);CI[q]=val;
+}
+function gcr(){
+  let sc=0;
+  const v=(k,y,p)=>{ if(CI[k]===y)sc+=2;else if(CI[k]===p)sc+=1; };
+  v('gym','yes','partial');v('nut','yes','partial');v('std','yes','partial');v('biz','yes','partial');v('slp','good','late');
+  const miss=[];
+  if(CI.gym==='no')miss.push('gym');if(CI.nut==='no')miss.push('nutrition');
+  if(CI.std==='no')miss.push('study');if(CI.biz==='no')miss.push('business');
+
+  let msg,act;
+  if(sc===10){
+    msg='10 out of 10. That is an elite day. You executed across every domain — body, mind, business, discipline. This is exactly the person you said you want to be. The version of you that strings these days together becomes untouchable. Remember this feeling. Not talent. Not motivation. This.';
+    act='Log everything in your notebook tonight. Tomorrow: pick up exactly where you left off. The elite don\'t rest on one good day — they use it to raise the floor.';
+  } else if(sc>=8){
+    msg=`Strong day — ${sc}/10. Close to the standard, but "close" is where most people settle. The gaps in ${miss.join(' and ')||'execution'} compound over months. You are simultaneously building a physique, a business, and an academic record. Each one demands full commitment, not near-commitment.`;
+    act=`Before you sleep: address the gap in ${miss[0]||'execution'}. Minimum viable — 15 min study, a protein shake, 20 min of code. The identity is preserved by showing up, not by rationalizing absence.`;
+  } else if(sc>=5){
+    msg=`${sc}/10 — This is the warning zone. The level where average people live. Enough to feel like you tried, not enough to actually change anything. The gap between a 5 and a 10 is not effort — it is a decision. You decided somewhere today that ${miss.join(', ')||'something'} wasn't worth it. That decision compounds silently.`;
+    act=`Tonight is not over. Pick the most critical gap: ${miss[0]||'your weakest area'}. Gym skipped? Do 20 push-ups, 20 rows, 3 sets — right now. Business missed? Write one function. Study missed? 20-min active recall. The reset starts now, not tomorrow.`;
+  } else {
+    msg=`${sc}/10. Every day you don't execute is a day someone with the same goals does. You have Ivy ambitions, a 65 kg physique target, and an AI business to build. None of those happen on ${sc}/10 days. You are 18 — the compounding window is open right now. Every week you coast at this level is a week of compounding you will never recover.`;
+    act='Do not sleep without completing one thing from today\'s list. The hardest one. Set a 25-minute timer. Start. Write tomorrow\'s 3 priorities. Then sleep. One bad day is human. Two is a pattern. Three is a decision. Do not let it become a pattern.';
+  }
+
+  const box=document.getElementById('cresp');
+  document.getElementById('crtext').textContent=msg;
+  document.getElementById('cract').textContent=act;
+  box.style.display='block';
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
